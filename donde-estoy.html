@@ -130,6 +130,16 @@
         }
         .text-block-button:disabled { cursor: default; }
         .text-block-button:focus-visible { outline: 2px solid #e0c090; outline-offset: 3px; }
+        .text-veil.text-block-highlight {
+            font-size: 1.025em;
+            background-color: transparent;
+            box-shadow: none;
+            text-shadow: 0 0 0.12em currentColor, 0 0 0.38em rgba(255, 164, 88, 0.85), 0 0 0.75em rgba(255, 119, 51, 0.55), 0 0 1.1em rgba(255, 164, 88, 0.28);
+            transition: font-size 180ms ease, background-color 180ms ease, text-shadow 180ms ease;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .text-veil.text-block-highlight { transition: none; }
+        }
         .block-detail {
             position: absolute;
             left: 50%;
@@ -383,6 +393,7 @@
             .space-scroll .space-text-left { padding-bottom: 0; }
             .space-scroll .space-text-right { padding-top: 0; }
             .space-scroll .space-text + .space-text { margin-top: 0.45em; }
+            .space-contact-compact .space-contact-text br { display: none; }
         }
         body.block-active #menu-container,
         body.block-active .about-link,
@@ -860,9 +871,9 @@
             <p>Se buscan creadores, artistas, jugadores, curiosos, amigos, emprendedores, inconformistas, aburridos, soñadores, inquietos, visionarios, guerreros, poetas y todo tipo de gente que quiera aportar al proyecto o sienta curiosidad por él y quiera seguirlo de cerca.</p>
             <p class="space-contact-text">Contacta vía:<br><a href="mailto:maniatopia@maniatopia.com" data-help="Escribir a maniatopia@maniatopia.com">maniatopia@maniatopia.com</a><br>o pásate por <a href="https://discord.gg/RnQvtGRNmj" target="_blank" rel="noopener noreferrer" data-help="Abrir Ágora Eleúthera en Discord">Ágora Eleúthera - Maniatopia - Discord</a></p>
         </div>
-                    </div>
-                    <div class="space-text space-contact" hidden></div>
         </div>
+        </div>
+        <div class="space-text space-contact" hidden></div>
     </div>
     <svg class="refuge-shadows" aria-hidden="true">
         <defs>
@@ -1001,6 +1012,7 @@
         const spaceContact = spaceStage.querySelector('.space-contact');
         const spaceContactText = spaceStage.querySelector('.space-contact-text');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
         const phrases = [
             'Universitas litterarum',
             'In varietate concordia',
@@ -1112,6 +1124,38 @@
         let artPlaying = false;
         let artLoadId = 0;
         let artInvitationAnimation = null;
+        const highlightTimers = new Map();
+
+        function setBlockHighlight(block, highlighted) {
+            const targets = new Set();
+            blockTexts
+                .filter((text) => text.dataset.textBlock === block)
+                .forEach((text) => {
+                    targets.add(text);
+                    text.querySelectorAll('.text-veil').forEach((child) => targets.add(child));
+                });
+            targets.forEach((target) => target.classList.toggle('text-block-highlight', highlighted));
+        }
+
+        function flashBlockHighlight(block) {
+            window.clearTimeout(highlightTimers.get(block));
+            setBlockHighlight(block, true);
+            highlightTimers.set(block, window.setTimeout(() => {
+                setBlockHighlight(block, false);
+                highlightTimers.delete(block);
+            }, 1000));
+        }
+
+        function clearBlockHighlights() {
+            highlightTimers.forEach((timer) => window.clearTimeout(timer));
+            highlightTimers.clear();
+            blockTexts.forEach((text) => {
+                text.classList.remove('text-block-highlight');
+                text.querySelectorAll('.text-veil.text-block-highlight').forEach((child) => {
+                    child.classList.remove('text-block-highlight');
+                });
+            });
+        }
 
         blockTexts.forEach((text) => text.setAttribute('aria-hidden', 'true'));
 
@@ -1236,7 +1280,7 @@
             element.style.height = box.h + 'px';
         }
 
-        // Mobile: large text scrolls above block 5 while «Contacta vía» stays fixed below it.
+        // Mobile: place the contact beside the poster and give the text block the full upper area.
         function layoutMobileTexts(area, viewportWidth) {
             const size = Math.min(22, Math.max(16, viewportWidth * 0.052));
             [spaceLeft, spaceRight].forEach((element) => {
@@ -1245,14 +1289,43 @@
             });
             spacePanel.style.left = area.x + 'px';
             spacePanel.style.width = area.w + 'px';
-            spaceContact.style.fontSize = size + 'px';
-            spaceContact.style.height = 'auto';
-            const contactHeight = spaceContact.offsetHeight;
-            const scrollHeight = Math.max(0, area.h - contactHeight);
             spaceScroll.style.height = 'auto';
-            spaceScroll.style.height = Math.min(spaceScroll.scrollHeight, scrollHeight) + 'px';
-            const top = area.y + Math.max(0, scrollHeight - spaceScroll.offsetHeight);
-            spacePanel.style.top = top + 'px';
+            spaceScroll.style.height = Math.min(spaceScroll.scrollHeight, Math.max(0, area.h)) + 'px';
+            spacePanel.style.top = area.y + 'px';
+            return size;
+        }
+
+        function layoutMobileContact(area, ratio, textSize, gap) {
+            const posterWidth = Math.max(0, Math.min(area.h * ratio, area.w * 0.45));
+            const posterHeight = posterWidth / ratio;
+            const contactWidth = Math.max(0, area.w - posterWidth - gap);
+            const compact = area.h < 80;
+            spaceContact.classList.toggle('space-contact-compact', compact);
+            spaceContact.style.padding = compact ? '0.1em 0.35em' : '';
+            spaceContact.style.lineHeight = compact ? '1.1' : '';
+            let contactFontSize = compact ? Math.min(14, textSize * 0.82) : Math.max(14, textSize * 0.82);
+            spaceContact.style.fontSize = contactFontSize + 'px';
+            spaceContact.style.width = contactWidth + 'px';
+            spaceContact.style.height = 'auto';
+            let contactHeight = spaceContact.offsetHeight;
+            if (compact && contactHeight > area.h) {
+                contactFontSize = Math.max(10, contactFontSize * area.h / contactHeight);
+                spaceContact.style.fontSize = contactFontSize + 'px';
+                contactHeight = spaceContact.offsetHeight;
+            }
+
+            placeBox(spacePoster, {
+                x: area.x,
+                y: area.y + Math.max(0, (area.h - posterHeight) / 2),
+                w: posterWidth,
+                h: posterHeight
+            });
+            placeBox(spaceContact, {
+                x: area.x + posterWidth + gap,
+                y: area.y + Math.max(0, (area.h - contactHeight) / 2),
+                w: contactWidth,
+                h: contactHeight
+            });
         }
 
         function layoutSpace() {
@@ -1283,7 +1356,7 @@
             const mobile = window.matchMedia('(max-width: 768px)').matches;
             // On PC «Colaborar» moves to the top of the right text to balance both columns.
             (mobile ? spaceLeftList : spaceCollabList).append(spaceCollab);
-            // On mobile «Contacta vía» leaves the scrolling text and stays fixed.
+            // On mobile «Contacta vía» sits beside the poster; on PC it stays in the right column.
             (mobile ? spaceContact : spaceRight).append(spaceContactText);
             spaceContact.hidden = !mobile;
             if (mobile) spaceScroll.tabIndex = 0;
@@ -1292,15 +1365,19 @@
 
             if (mobile) {
                 const belowTop = block.bottom + gap;
-                const belowHeight = viewportHeight - margin - belowTop;
-                const posterWidth = Math.min(belowHeight * ratio, viewportWidth - 2 * margin);
-                placeBox(spacePoster, {
-                    x: (viewportWidth - posterWidth) / 2,
-                    y: belowTop + (belowHeight - posterWidth / ratio) / 2,
-                    w: posterWidth,
-                    h: posterWidth / ratio
-                });
-                layoutMobileTexts({ x: margin, y: margin, w: viewportWidth - 2 * margin, h: block.top - gap - margin }, viewportWidth);
+                const bottomArea = {
+                    x: margin,
+                    y: belowTop,
+                    w: viewportWidth - 2 * margin,
+                    h: Math.max(0, viewportHeight - margin - belowTop)
+                };
+                const textSize = layoutMobileTexts({
+                    x: margin,
+                    y: margin,
+                    w: viewportWidth - 2 * margin,
+                    h: block.top - gap - margin
+                }, viewportWidth);
+                layoutMobileContact(bottomArea, ratio, textSize, gap);
                 return;
             }
 
@@ -2062,6 +2139,7 @@
         function closeBlock() {
             window.clearTimeout(cycleTimer);
             cycleTimer = null;
+            clearBlockHighlights();
             setArtPlaying(false);
             if (artInvitationAnimation) {
                 artInvitationAnimation.onfinish = null;
@@ -2089,6 +2167,21 @@
         }
 
         blockButtons.forEach((button) => {
+            button.addEventListener('pointerenter', (event) => {
+                if (hoverPointer.matches && event.pointerType !== 'touch') {
+                    setBlockHighlight(button.dataset.block, true);
+                }
+            });
+            button.addEventListener('pointerleave', (event) => {
+                if (hoverPointer.matches && event.pointerType !== 'touch') {
+                    setBlockHighlight(button.dataset.block, false);
+                }
+            });
+            button.addEventListener('pointerdown', (event) => {
+                if (event.pointerType === 'touch' || !hoverPointer.matches) {
+                    flashBlockHighlight(button.dataset.block);
+                }
+            });
             button.addEventListener('click', () => {
                 activeBlock = button;
                 document.body.classList.add('block-active');

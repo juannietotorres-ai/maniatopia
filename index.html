@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maniatopia - "𝑙𝑢𝑔𝑎𝑟 𝑑𝑒 𝑙𝑎 𝑙𝑜𝑐𝑢𝑟𝑎"</title>
-    <meta name="description" content="Taller creativo artesano binario. Universo peregrino. Refugio de universos nómadas o confluentes.">
+    <meta name="description" content="Maniatopia. Taller Creativo Artesano Binario. Refugio de Universos nómadas o confluentes.">
     
 <!-- FAVICON DE LA GALAXIA -->
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
@@ -388,12 +388,6 @@
             top: 0;
             left: 0;
             z-index: 6;
-            padding: 8px 12px;
-            border: 1px solid rgba(255, 255, 255, 0.55);
-            border-radius: 999px;
-            background: rgba(0, 0, 0, 0.82);
-            color: #fff;
-            font: 16px 'Special Elite', monospace;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
@@ -402,6 +396,15 @@
         .visitor-counter-hint.is-visible {
             opacity: 1;
             visibility: visible;
+        }
+        .role-count-row { white-space: nowrap; }
+        .role-count-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 6px;
+            border-radius: 50%;
+            background: var(--role-color);
         }
         @media (max-width: 768px) {
             .maniatopia-counter-container { top: 8px; left: 8px; gap: 8px; transform: scale(0.75); transform-origin: top left; }
@@ -430,7 +433,7 @@
     </div>
 
     <!-- CONTADOR DE VISITANTES (GoatCounter) -->
-    <button class="maniatopia-counter-container" type="button" data-tooltip="Visitantes de Maniatopia" aria-label="Visitantes de Maniatopia" aria-expanded="false" aria-controls="visitor-counter-hint">
+    <button class="maniatopia-counter-container" type="button" data-tooltip="Visitantes y roles de Discord de Maniatopia" aria-label="Visitantes y roles de Discord de Maniatopia" aria-expanded="false" aria-controls="visitor-counter-hint">
         <div class="stickman-wrapper">
             <svg class="stickman-svg" viewBox="0 0 100 150" width="50" height="75" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="50" cy="25" r="14" />
@@ -449,7 +452,17 @@
         </div>
         <span class="visitor-number" id="visitor-number">---</span>
     </button>
-    <span class="visitor-counter-hint" id="visitor-counter-hint" role="tooltip" aria-hidden="true">Visitantes de Maniatopia</span>
+    <div class="visitor-counter-hint maniatopia-help" id="visitor-counter-hint" role="tooltip" aria-hidden="true">
+        <span id="counter-hint-text"></span>
+        <div id="discord-role-counts" hidden>
+            <div class="role-count-row"><span class="role-count-dot" style="--role-color: #ffffff"></span>Visitantes: <span id="visitor-detail">---</span></div>
+            <div class="role-count-row"><span class="role-count-dot" style="--role-color: #99aab5"></span>Huéspedes: <span data-role-count="Huésped">---</span></div>
+            <div class="role-count-row"><span class="role-count-dot" style="--role-color: #2980b9"></span>Moradores: <span data-role-count="Morador">---</span></div>
+            <div class="role-count-row"><span class="role-count-dot" style="--role-color: #1abc9c"></span>Artífices: <span data-role-count="Artífice">---</span></div>
+            <div class="role-count-row"><span class="role-count-dot" style="--role-color: #e67e22"></span>GeoSoberanos: <span data-role-count="GeoSoberano">---</span></div>
+            <div id="discord-role-status" role="status"></div>
+        </div>
+    </div>
 
     <!-- MENÚ DESPLEGABLE -->
     <div id="menu-container">
@@ -467,7 +480,7 @@
         </div>
     </div>
 
-    <!-- GRAMÓFONO: el audio lo gestiona musica.js, común a todas las páginas -->
+    <!-- GRAMÓFONO: lista de reproducción -->
     <script src="musica.js"></script>
 
     <!-- WIDGET GRAMÓFONO -->
@@ -476,14 +489,50 @@
         <canvas id="gramofono-canvas" style="display: none;"></canvas>
     </div>
 
-    <script>
+    <script type="module">
+        import { countDiscordRoles } from './assets/discord-roles.mjs';
+
         (function () {
             const tooltip = document.getElementById('visitor-counter-hint');
+            const hintText = document.getElementById('counter-hint-text');
+            const counts = document.getElementById('discord-role-counts');
+            const status = document.getElementById('discord-role-status');
             let activeTarget = null;
             let lastTouchTarget = null;
+            let membersRequested = false;
             const touchInput = window.matchMedia('(hover: none), (pointer: coarse)');
             const isVisitorCounter = function (target) {
                 return target && target.classList.contains('maniatopia-counter-container');
+            };
+            const loadMembers = function () {
+                if (membersRequested) return;
+                membersRequested = true;
+
+                status.textContent = 'Cargando roles de Discord...';
+                fetch('https://maniatopia-miembros.maniatopiamail.workers.dev/api/miembros')
+                    .then(function (response) {
+                        if (!response.ok) throw new Error('Error HTTP: ' + response.status);
+                        return response.json();
+                    })
+                    .then(function (members) {
+                        const result = countDiscordRoles(members);
+                        counts.querySelectorAll('[data-role-count]').forEach(function (count) {
+                            const roleName = count.dataset.roleCount;
+                            count.textContent = String(result.counts[roleName]);
+                            const roleColor = result.colors[roleName];
+                            if (roleColor) {
+                                count.parentElement.querySelector('.role-count-dot').style.setProperty('--role-color', roleColor);
+                            }
+                        });
+                        status.textContent = '';
+                        if (isVisitorCounter(activeTarget)) positionTooltip(activeTarget);
+                    })
+                    .catch(function (error) {
+                        console.error('Error al obtener los roles de Discord:', error);
+                        status.textContent = 'No se pudieron cargar los roles de Discord.';
+                        membersRequested = false;
+                        if (isVisitorCounter(activeTarget)) positionTooltip(activeTarget);
+                    });
             };
             const positionTooltip = function (target) {
                 const bounds = target.getBoundingClientRect();
@@ -508,7 +557,15 @@
                 }
                 activeTarget = target;
                 if (target) {
-                    tooltip.textContent = target.dataset.tooltip;
+                    const isCounter = isVisitorCounter(target);
+                    hintText.hidden = isCounter;
+                    counts.hidden = !isCounter;
+                    if (isCounter) {
+                        document.getElementById('visitor-detail').textContent = document.getElementById('visitor-number').textContent;
+                        loadMembers();
+                    } else {
+                        hintText.textContent = target.dataset.tooltip;
+                    }
                     tooltip.classList.add('is-visible');
                     tooltip.setAttribute('aria-hidden', 'false');
                     positionTooltip(target);
@@ -591,7 +648,10 @@
             const show = function () {
                 fetch(base + '/counter/TOTAL.json')
                     .then(function (r) { return r.json(); })
-                    .then(function (d) { el.textContent = String(d.count).replace(/\s/g, ','); })
+                    .then(function (d) {
+                        el.textContent = String(d.count).replace(/\s/g, ',');
+                        document.getElementById('visitor-detail').textContent = el.textContent;
+                    })
                     .catch(function () {});
             };
             if (!sessionStorage.getItem('gc-counted')) {
@@ -613,8 +673,8 @@
         // Primera visita absoluta: "CONSTRUYENDO". Después: palabra aleatoria sin repetir hasta agotar el ciclo.
         (function () {
             const words = ['CONSTRUYENDO', 'CREANDO', 'COCINANDO', 'FILOSOFANDO', 'IMAGINANDO', 'DESCANSANDO', 'JUGANDO', 'FABRICANDO', 'EXPERIMENTANDO', 'EDIFICANDO', 'TERRAFORMANDO', 'ELABORANDO', 'PINTANDO', 'ESCULPIENDO', 'ESCRIBIENDO', 'TRABAJANDO', 'REFLEXIONANDO', 'LEYENDO'];
-            const newlyAddedWords = ['CONSTRUYENDO', 'ELABORANDO', 'PINTANDO', 'ESCULPIENDO', 'ESCRIBIENDO', 'TRABAJANDO', 'REFLEXIONANDO', 'LEYENDO'];
-            const additionsKey = 'maniatopiaWordsOfficialV1';
+            const newlyAddedWords = ['LEYENDO'];
+            const additionsKey = 'maniatopiaWordsV5';
             const target = document.getElementById('subtitle-word');
             const pick = (list) => list[Math.floor(Math.random() * list.length)];
             try {
