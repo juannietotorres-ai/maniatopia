@@ -1,0 +1,29 @@
+.maniatopia-tooltip-test,
+.maniatopia-help {
+    box-sizing: border-box;
+    max-width: calc(100vw - 16px);
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    font: 400 16px/1.4 'Special Elite', monospace;
+    text-shadow: none;
+    overflow-wrap: anywhere;
+}
+
+.maniatopia-tooltip-test {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100000;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+}
+
+.maniatopia-tooltip-test.is-visible {
+    opacity: 1;
+    visibility: visible;
+}

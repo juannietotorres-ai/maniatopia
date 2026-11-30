@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maniatopia - Dónde estoy | Lugar de la locura</title>
+    <meta name="description" content="Refugio de Maniatopia Universe.">
+
+<!-- FAVICON DE LA GALAXIA -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+    <link rel="preload" href="assets/Fonts-ttf/FrederickatheGreat-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=GFS+Didot&display=swap" rel="stylesheet">
+
+    <style>
+        @font-face {
+            font-family: 'Fredericka the Great';
+            src: url('assets/Fonts-ttf/FrederickatheGreat-Regular.ttf') format('truetype');
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Merienda';
+            src: url('assets/Fonts-ttf/Merienda-VariableFont_wght.ttf') format('truetype');
+            font-style: normal;
+            font-weight: 300 900;
+            font-display: block;
+        }
+
+        @font-face {
+            font-family: 'Alegreya';
+            src: url('assets/Fonts-ttf/Alegreya/Alegreya-Italic-VariableFont_wght.ttf') format('truetype');
+            font-style: italic;
+            font-weight: 400 900;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Old Newspaper Types';
+            src: url('assets/Fonts-ttf/OldNewspaperTypes.ttf') format('truetype');
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Kaushan Script';
+            src: url('assets/Fonts-ttf/Kaushan_Script/KaushanScript-Regular.ttf') format('truetype');
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Shadows Into Light';
+            src: url('assets/Fonts-ttf/Shadows_Into_Light/ShadowsIntoLight-Regular.ttf') format('truetype');
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            background: url('assets/images/fondo-maniatopia.jpg') no-repeat left center fixed;
+            background-size: cover;
+            font-family: 'Cinzel', serif, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            overflow: hidden;
+            color: #ffffff;
+        }
+
+        /* --- TEXTO CENTRADO CON ESTILO NARANJA FUEGO --- */
+        .content {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: calc(100% - 40px);
+        }
+
+        .central-text {
+            font-family: 'Fredericka the Great', cursive;
+            font-weight: 400;
+            font-size: min(calc(1.7vw + 16px), calc(4vh + 4pt), calc(2.4rem + 4pt));
+            letter-spacing: 0;
+            color: #d96a3d;
+            display: inline-block;
+            line-height: 2.2;
+            position: relative;
+        }
+
+        .text-veil {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 0.1em 0.25em 0;
+            border-radius: 0.3em;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+        }
+
+        .text-line { white-space: nowrap; }
+        .mobile-refuge { display: none; }
+
+        .text-block-hidden { visibility: hidden; }
+        .text-block-button {
+            position: absolute;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+        .text-block-button:disabled { cursor: default; }
+        .text-block-button:focus-visible { outline: 2px solid #e0c090; outline-offset: 3px; }
+        .text-veil.text-block-highlight {
+            font-size: 1.025em;
+            background-color: transparent;
+            box-shadow: none;
+            text-shadow: 0 0 0.12em currentColor, 0 0 0.38em rgba(255, 164, 88, 0.85), 0 0 0.75em rgba(255, 119, 51, 0.55), 0 0 1.1em rgba(255, 164, 88, 0.28);
+            transition: font-size 180ms ease, background-color 180ms ease, text-shadow 180ms ease;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .text-veil.text-block-highlight { transition: none; }
+        }
+        .block-detail {
+            position: absolute;
+            left: 50%;
+            width: min(90vw, 1000px);
+            transform: translateX(-50%);
+            text-align: center;
+        }
+        .block-detail[hidden] { display: none; }
+        .forum-phrase {
+            font-family: 'Alegreya', serif;
+            font-style: italic;
+            font-size: 2em;
+            line-height: 1.2;
+        }
+        .forum-phrase-long { font-size: min(2em, 10.2vw); }
+        .forum-translation {
+            font-family: 'Old Newspaper Types', serif;
+            font-size: min(1em, 5vw, 4vh);
+            line-height: 1.25;
+        }
+        .forum-translation-description { font-size: 0.714285714em; }
+        .forum-frame {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 20;
+            width: fit-content;
+            height: min(330px, 43.5vh);
+            border: 6px solid #151515;
+            background: #111;
+        }
+        .forum-frame img {
+            display: block;
+            width: auto;
+            height: 100%;
+        }
+        .forum-ouroboros {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            z-index: 20;
+            width: min(330px, 43.5vh);
+            height: min(330px, 43.5vh);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .forum-ouroboros[hidden] { display: none; }
+        /* 250×255 px: ancho y alto escalados para que la diagonal mida exactamente el alto del marco */
+        .forum-ouroboros img {
+            display: block;
+            width: 70.0072%;
+            height: 71.4073%;
+            animation: forum-ouroboros-spin 15s linear infinite;
+        }
+        @keyframes forum-ouroboros-spin {
+            to { transform: rotate(360deg); }
+        }
+        .art-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 2100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.25);
+        }
+        .art-stage[hidden] { display: none; }
+        .art-image-toggle {
+            display: flex;
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            max-height: 100%;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+        .art-image-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+        .art-image {
+            display: block;
+            max-width: calc(100vw - 16px);
+            max-height: calc(100vh - 16px);
+            width: auto;
+            height: auto;
+            padding: 5px;
+            border: 1px solid #dedbd1;
+            background-color: #faf9f4;
+            background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(145, 137, 120, 0.06) 4px),
+                repeating-linear-gradient(90deg, transparent 0 3px, rgba(145, 137, 120, 0.06) 4px);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+        }
+        .art-image.is-expanded {
+            box-sizing: border-box;
+            object-fit: contain;
+        }
+        .art-error {
+            position: fixed;
+            top: calc(50% + 48px);
+            left: 50%;
+            z-index: 1;
+            transform: translateX(-50%);
+            color: #fff;
+            background: #671b1b;
+            font: 0.9rem sans-serif;
+        }
+        .art-invitation {
+            position: fixed;
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            left: 16px;
+            z-index: 2;
+            width: calc(100% - 32px);
+            color: transparent;
+            font: 400 calc(clamp(1.25rem, 2.1vw, 1.8rem) + 6pt)/1.4 'Shadows Into Light', cursive;
+            text-align: center;
+            background: linear-gradient(110deg, #5bbcff, #b58aff, #f282c1, #ffc68a, #a5e5ad, #55d9cf, #5bbcff);
+            background-size: 250% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 3px #000);
+            animation: cosmicFlow 3s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        .art-invitation a { color: #38bdf8; text-underline-offset: 3px; pointer-events: auto; }
+        .art-invitation a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        .art-invitation-mobile-break { display: none; }
+        body.art-active .content { z-index: 2201; pointer-events: none; }
+        body.art-active .text-block-button[data-block="art"] { pointer-events: auto; }
+        body.art-active .text-veil[data-text-block="art"] {
+            background: rgba(0, 0, 0, 0.45);
+        }
+        .space-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .space-stage[hidden] { display: none; }
+        .space-poster {
+            position: absolute;
+            display: block;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.6);
+        }
+        .space-text {
+            position: absolute;
+            overflow: hidden;
+            padding: 0.45em 0.7em;
+            border-radius: 0.6em;
+            background: rgba(0, 0, 0, 0.55);
+            color: #f3dcb8;
+            font-family: 'Kaushan Script', cursive;
+            line-height: 1.3;
+            text-shadow: 0 1px 2px #000;
+            overflow-wrap: anywhere;
+        }
+        .space-text p,
+        .space-text ul { margin: 0 0 0.45em; }
+        .space-text > :last-child { margin-bottom: 0; }
+        .space-text ul { list-style: none; }
+        .space-text ul:empty { display: none; }
+        .space-text li { padding-left: 0.6em; text-indent: -0.6em; }
+        .space-text li::before { content: '· '; }
+        .space-text li + li { margin-top: 0.3em; }
+        .space-text a {
+            color: #ffb36b;
+            text-decoration: underline;
+            pointer-events: auto;
+        }
+        .space-text a:focus-visible { outline: 2px solid #e0c090; outline-offset: 2px; }
+        .space-wrap { display: none; }
+        @media (min-width: 769px) {
+            .space-wrap { display: block; width: 0; height: 0; }
+            .space-text-left .space-wrap { float: right; }
+            .space-text-right .space-wrap { float: left; }
+        }
+        .refuge-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .refuge-stage[hidden] { display: none; }
+        .refuge-shadows {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .refuge-phrase {
+            position: absolute;
+            max-width: min(calc(100vw - 16px), 13em);
+            padding: 0.1em 0.35em;
+            line-height: 1.2;
+            text-align: center;
+            text-shadow: 0 1px 3px #000;
+            overflow-wrap: anywhere;
+        }
+        .refuge-visual {
+            padding: 0.1em 0.35em;
+            border-radius: 0.3em;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+        }
+        .refuge-word { display: inline-block; white-space: nowrap; }
+        .refuge-fixed-lines { max-width: none; }
+        .refuge-fixed-lines .refuge-visual { white-space: pre; }
+        .refuge-letter { display: inline-block; }
+        .refuge-sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+        .space-panel,
+        .space-scroll { display: contents; }
+        .space-contact[hidden] { display: none; }
+        @media (max-width: 768px) {
+            .space-panel {
+                display: block;
+                position: absolute;
+                overflow: hidden;
+                border-radius: 0.6em;
+                background: rgba(0, 0, 0, 0.55);
+            }
+            .space-scroll {
+                display: block;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                pointer-events: auto;
+                border-radius: 0.6em;
+                scrollbar-width: thin;
+                scrollbar-color: rgba(243, 220, 184, 0.5) transparent;
+            }
+            .space-scroll:focus-visible { outline: 2px solid #e0c090; outline-offset: -2px; }
+            .space-panel .space-text {
+                position: static;
+                border-radius: 0;
+                background: none;
+            }
+            .space-scroll .space-text-left { padding-bottom: 0; }
+            .space-scroll .space-text-right { padding-top: 0; }
+            .space-scroll .space-text + .space-text { margin-top: 0.45em; }
+            .space-contact-compact .space-contact-text br { display: none; }
+        }
+        body.block-active #menu-container,
+        body.block-active .about-link,
+        body:not(.home-active) .letter-button { visibility: hidden; }
+
+        .content.has-veil .text-veil {
+            background: none;
+        }
+
+        .veil-cloud {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .about-link {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top, 0px));
+            right: calc(20px + env(safe-area-inset-right, 0px));
+            z-index: 20;
+            display: block;
+            width: clamp(88px, 10vw, 110px);
+            aspect-ratio: 1;
+            text-decoration: none;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+        }
+
+        .about-link img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: saturate(0.65) brightness(0.8);
+            transform: rotate(9deg);
+        }
+
+        .about-link:focus-visible {
+            outline: 3px solid #d96a3d;
+            outline-offset: 4px;
+        }
+
+        .letter-button {
+            position: fixed;
+            right: 20px;
+            bottom: 72.5px;
+            width: 105px;
+            height: 105px;
+            border: 0;
+            padding: 0;
+            background: url('assets/images/jan letterbutton.png') center / contain no-repeat;
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        .letter-button:focus-visible,
+        .letter-close:focus-visible,
+        .letter-scroll:focus-visible {
+            outline: 3px solid #d96a3d;
+            outline-offset: 3px;
+        }
+
+        .letter-dialog {
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            border: 0;
+            padding: 0;
+            width: min(98vw, 174vh);
+            height: min(96vh, 54vw);
+            max-width: none;
+            max-height: none;
+            color: #28170e;
+            background: url('assets/images/jan letter frontal.png') center / 100% 100% no-repeat;
+            overflow: visible;
+        }
+
+        .letter-dialog::backdrop {
+            background: rgba(0, 0, 0, 0.78);
+        }
+
+        .letter-close {
+            position: absolute;
+            top: 10%;
+            right: 12%;
+            border: 1px solid #57351e;
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            background: #e7bd83;
+            color: #28170e;
+            font: 1.5rem/1 sans-serif;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        .letter-scroll {
+            position: absolute;
+            top: 22%;
+            bottom: 25%;
+            left: 30%;
+            right: 30%;
+            padding: 0 0.3em;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-color: #795032 transparent;
+            overflow-wrap: anywhere;
+            font-family: 'Merienda', cursive;
+            font-size: clamp(1.3rem, 1.8vw, 1.8rem);
+            line-height: 1.35;
+            --fade-top: 0px;
+            --fade-bottom: 0px;
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black var(--fade-top), black calc(100% - var(--fade-bottom)), transparent);
+            mask-image: linear-gradient(to bottom, transparent, black var(--fade-top), black calc(100% - var(--fade-bottom)), transparent);
+        }
+
+        .letter-scroll p {
+            margin: 0 0 0.9em;
+        }
+
+        .letter-days {
+            display: block;
+            padding-left: 1.5em;
+        }
+
+        .letter-question {
+            font-size: 0.7em;
+            font-family: 'Merienda', cursive;
+            font-weight: 400;
+        }
+
+        .letter-signature {
+            font-family: 'Merienda', cursive;
+            text-align: right;
+            font-size: 1.2em;
+        }
+
+        @keyframes fireFlow {
+            from { background-position: 0% 50%; }
+            to { background-position: 100% 50%; }
+        }
+
+        /* --- MENÚ DESPLEGABLE --- */
+        #menu-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 210px;
+            height: 210px;
+            z-index: 2000;
+            perspective: 1100px;
+        }
+
+        #menu-btn {
+            background: url('assets/images/puerta botonera.png') center / contain no-repeat;
+            border: 0;
+            padding: 0;
+            appearance: none;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 210px;
+            height: 210px;
+            z-index: 2;
+            cursor: pointer;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
+            transform-origin: left bottom;
+            transition: transform 900ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 700ms ease, filter 700ms ease;
+        }
+
+        #menu-btn:hover {
+            transform: scale(1.05);
+        }
+
+        #menu-btn:focus-visible {
+            outline: 3px solid #e0c090;
+            outline-offset: 6px;
+        }
+
+        #menu-dropdown {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: min(86vw, 680px);
+            height: min(76vh, 620px);
+            min-height: 280px;
+            z-index: 1;
+            background: radial-gradient(ellipse at 28% 72%, #101018 0%, #050508 64%);
+            border-radius: 24px 120px 22px 22px;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), inset 0 0 45px rgba(25, 34, 55, 0.25);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            clip-path: polygon(0 100%, 0 100%, 0 100%);
+            transform: scale(0.2);
+            transform-origin: left bottom;
+            transition: clip-path 850ms cubic-bezier(0.2, 0.75, 0.25, 1), transform 800ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 450ms ease, visibility 0s linear 850ms;
+        }
+
+        #menu-container.is-open #menu-dropdown {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            clip-path: polygon(0 100%, 0 15%, 14% 0, 100% 0, 100% 100%);
+            transform: scale(1);
+            transition: clip-path 850ms cubic-bezier(0.2, 0.75, 0.25, 1), transform 800ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 450ms ease, visibility 0s;
+        }
+
+        #menu-container.is-open #menu-btn {
+            transform: translate(190px, -135px) scale(2.5) rotate(8deg) rotateY(-38deg);
+            opacity: 0.28;
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.9));
+        }
+
+        #menu-dropdown a {
+            position: absolute;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            width: max-content;
+            max-width: calc(100% - 48px);
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(22px) scale(0.92);
+            transition: opacity 400ms ease, transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1), filter 250ms ease;
+        }
+
+        #menu-container.is-open #menu-dropdown a {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        #menu-dropdown .nav-home {
+            left: 48px;
+            top: 10%;
+            transition-delay: 180ms;
+        }
+
+        .home-icon {
+            width: 68px;
+            height: 68px;
+            fill: none;
+            stroke: #f4c76b;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 10px rgba(255, 195, 86, 0.75));
+            transition: transform 250ms ease, filter 250ms ease;
+        }
+
+        #menu-dropdown .nav-home:hover .home-icon,
+        #menu-dropdown .nav-home:focus-visible .home-icon {
+            transform: scale(1.16) rotate(-5deg);
+            filter: drop-shadow(0 0 18px rgba(255, 221, 130, 1));
+        }
+
+        #menu-dropdown .nav-location {
+            left: 34px;
+            top: 28%;
+            font-family: 'Fredericka the Great', cursive;
+            font-size: clamp(1.6rem, 3.6vw, 2.35rem);
+            letter-spacing: 0;
+            white-space: nowrap;
+            background: linear-gradient(110deg, #ff4b08, #ff8a18, #ffc04a, #ff5a0a, #ff4b08);
+            background-size: 250% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 9px rgba(255, 91, 8, 0.7));
+            animation: fireFlow 6s ease-in-out infinite alternate;
+            transition-delay: 300ms;
+        }
+
+        #menu-dropdown .nav-location:hover,
+        #menu-dropdown .nav-location:focus-visible {
+            filter: drop-shadow(0 0 17px rgba(255, 151, 34, 1));
+            transform: translateY(-2px) scale(1.06);
+        }
+
+        #menu-dropdown .nav-universes {
+            left: 40px;
+            top: 46%;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.05rem, 2.3vw, 1.55rem);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            background: linear-gradient(110deg, #7b5cff, #3fd0ff, #d86bff, #6a8cff, #7b5cff);
+            background-size: 250% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 8px rgba(120, 130, 255, 0.75));
+            animation: cosmicFlow 7s ease-in-out infinite alternate;
+            transition-delay: 360ms;
+        }
+
+        #menu-dropdown .nav-universes:hover,
+        #menu-dropdown .nav-universes:focus-visible {
+            filter: drop-shadow(0 0 16px rgba(120, 220, 255, 1));
+            transform: translateY(-2px) scale(1.06);
+        }
+
+        @keyframes cosmicFlow {
+            from { background-position: 0% 50%; }
+            to { background-position: 100% 50%; }
+        }
+
+        #menu-dropdown .nav-contact {
+            left: 48px;
+            top: 79%;
+            font-family: 'Special Elite', monospace;
+            font-size: clamp(1.35rem, 2.8vw, 2rem);
+            letter-spacing: 2px;
+            color: #d7e9ff;
+            text-shadow: 0 0 12px rgba(119, 181, 255, 0.75);
+            transition-delay: 420ms;
+        }
+
+        #menu-dropdown .nav-contact:hover,
+        #menu-dropdown .nav-contact:focus-visible {
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(136, 202, 255, 1);
+            transform: translateY(-2px) scale(1.06);
+        }
+
+        @keyframes fireFlow {
+            from { background-position: 0% 50%; }
+            to { background-position: 100% 50%; }
+        }
+
+        /* --- MÓVIL --- */
+        @media (max-width: 768px) {
+            .content { top: 50%; bottom: auto; left: 50%; width: calc(100% - 24px); max-width: 1200px; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+            .about-link { width: clamp(70.4px, 8vw, 88px); }
+            #menu-container { bottom: 15px; left: 8px; width: 175px; height: 175px; }
+            #menu-btn { width: 175px; height: 175px; }
+            #menu-container:not(.is-open) #menu-btn { width: 131.25px; height: 131.25px; }
+            #menu-dropdown { width: min(88vw, 480px); height: min(76vh, 620px); min-height: 260px; }
+            #menu-container.is-open #menu-btn { transform: translate(115px, -105px) scale(2.5) rotate(7deg) rotateY(-35deg); }
+            #menu-dropdown .nav-home { left: 28px; }
+            #menu-dropdown .nav-location { left: 24px; font-size: clamp(1.25rem, 5.3vw, 1.85rem); }
+            #menu-dropdown .nav-universes { left: 28px; font-size: clamp(0.95rem, 4.2vw, 1.3rem); letter-spacing: 2px; }
+            #menu-dropdown .nav-contact { left: 32px; font-size: clamp(1.2rem, 5vw, 1.65rem); }
+            .home-icon { width: 58px; height: 58px; }
+            body { background-size: auto 90%; background-position: 30% center; background-color: #03030a; }
+            /* Compensa media línea añadida para conservar la base del texto original. */
+            .central-text { line-height: 1.65; top: -0.825em; }
+            .desktop-refuge { display: none; }
+            .mobile-refuge { display: inline; }
+            .forum-translation-description.is-larger { font-size: calc(0.714285714em + 2pt); }
+            .forum-frame { right: 8px; bottom: 15px; height: min(330px, 43.5vh, calc((100vw - 155px) * 11 / 15)); }
+            .forum-ouroboros {
+                left: 8px;
+                bottom: 15px;
+                width: min(330px, 43.5vh, calc((100vw - 155px) * 11 / 15));
+                height: min(330px, 43.5vh, calc((100vw - 155px) * 11 / 15));
+            }
+            .art-image { max-height: calc(100dvh - 16px); }
+            .art-invitation { font-size: min(calc(clamp(1rem, 4.5vw, 1.4rem) + 6pt), 6.4vw); }
+            .art-invitation-mobile-break { display: inline; }
+            .letter-button { right: 8px; bottom: 47.8125px; width: 65.625px; height: 65.625px; }
+            .letter-dialog {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                background-image: url('assets/images/jan letter movile.png');
+                background-size: 100% 100%;
+            }
+            .letter-close { top: 8%; right: 8%; }
+            .letter-scroll { top: 14%; bottom: 21%; left: 9%; right: 5%; font-size: clamp(1.2rem, 5vw, 1.6rem); line-height: 1.3; }
+
+            @media (prefers-reduced-motion: reduce) {
+                .central-text { animation: none; }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #menu-btn, #menu-dropdown, #menu-dropdown a, .home-icon { transition-duration: 0.01ms; }
+            #menu-dropdown .nav-location, #menu-dropdown .nav-universes { animation: none; }
+            .forum-ouroboros img { animation: none; }
+            .art-invitation { animation: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/agora-menu.css?v=20261106-3">
+    <link rel="stylesheet" href="assets/tooltip.test.css">
+    <script defer src="assets/tooltip.test.js"></script>
+</head>
+<body>
+
+    <a class="about-link" href="que-es-maniatopia.test.html" aria-label="Qué es Maniatopia" data-help="Qué es Maniatopia">
+        <img src="assets/images/Signo%20interrogaci%C3%B3n%20fant%C3%A1stico.png" alt="">
+    </a>
+
+    <!-- TEXTO CENTRAL -->
+    <div class="content">
+        <svg class="veil-cloud" aria-hidden="true">
+            <defs>
+                <filter id="veil-smooth" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="noise" />
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur" />
+                    <feDisplacementMap in="blur" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="warped" />
+                    <feComponentTransfer in="warped">
+                        <feFuncA type="linear" slope="6" intercept="-1.6" />
+                    </feComponentTransfer>
+                    <feGaussianBlur stdDeviation="2" />
+                </filter>
+            </defs>
+            <g filter="url(#veil-smooth)"></g>
+        </svg>
+        <div class="central-text">
+            <span class="text-veil text-line" data-text-block="home">Morada de locos,</span><br>
+            <span class="text-veil text-line" data-text-block="home">sed todos bienvenidos</span><br>
+            <span class="text-veil text-line" data-text-block="forum">Foro de ideas</span><br>
+            <span class="text-veil text-line" data-text-block="art">Cocina de arte</span><br>
+            <span class="text-veil text-line" data-text-block="refuge">Universo Peregrino</span><br>
+            <span class="desktop-refuge text-veil" data-text-block="refuge"><span class="text-line">Refugio de universos nómadas</span> <span class="text-line">o confluentes</span></span>
+            <span class="mobile-refuge" data-text-block="refuge"><span class="text-veil text-line">Refugio de universos</span><br><span class="text-veil text-line">nómadas o confluentes</span></span><br>
+            <span class="text-veil text-line" data-text-block="space">Espacio colaborativo,</span><br>
+            <span class="text-veil text-line" data-text-block="space">libre, abierto y transparente</span>
+
+            <button class="text-block-button" type="button" data-block="home" aria-label="Morada de locos, sed todos bienvenidos" aria-expanded="false" aria-controls="home-detail"></button>
+            <button class="text-block-button" type="button" data-block="forum" aria-label="Foro de ideas" aria-expanded="false" aria-controls="forum-detail forum-translation forum-frame"></button>
+            <button class="text-block-button" type="button" data-block="art" aria-label="Cocina de arte" aria-expanded="false" aria-controls="art-stage"></button>
+            <button class="text-block-button" type="button" data-block="refuge" aria-label="Universo Peregrino. Refugio de universos nómadas o confluentes" aria-expanded="false" aria-controls="refuge-stage"></button>
+            <button class="text-block-button" type="button" data-block="space" aria-label="Espacio colaborativo, libre, abierto y transparente" aria-expanded="false" aria-controls="space-stage"></button>
+
+            <div class="block-detail" id="home-detail" hidden>
+                <span class="text-veil text-line">Mi hogar cibernético,</span><br>
+                <span class="text-veil text-line">Jan Torres, su servidor</span><br>
+                <span class="text-veil text-line">Tú hogar cibernético,</span><br>
+                <span class="text-veil text-line">si así lo deseas</span>
+            </div>
+            <div class="block-detail" id="forum-detail" hidden>
+                <div class="forum-phrase" lang="la"></div>
+            </div>
+            <div class="block-detail forum-translation" id="forum-translation" lang="es" hidden>
+                <div class="forum-translation-title"></div>
+                <div class="forum-translation-description"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="forum-frame" id="forum-frame" hidden><img alt=""></div>
+    <div class="forum-ouroboros" id="forum-ouroboros" aria-hidden="true" hidden><img alt="" data-src="assets/images/Ouroboros1.jpg"></div>
+    <div class="art-stage" id="art-stage" hidden>
+        <button class="art-image-toggle" id="art-image-toggle" type="button" aria-label="Pase de imágenes" aria-pressed="false" data-help="Pausar pase de imágenes">
+            <img class="art-image" alt="">
+        </button>
+        <div class="art-error" role="status" hidden></div>
+        <p class="art-invitation" id="art-invitation" hidden>Eres artista?<br class="art-invitation-mobile-break"> Quieres colaborar o exponer tu obra?<br>Contacta: <a href="mailto:maniatopia@maniatopia.com">maniatopia@maniatopia.com</a></p>
+    </div>
+    <div class="space-stage" id="space-stage" hidden>
+        <img class="space-poster" data-src="assets/images/Maniatopia%20Populate.webp" width="1024" height="1536" alt="Cartel de reclutamiento Maniatopia Populate">
+        <div class="space-panel">
+        <div class="space-scroll" role="region" aria-label="Texto de Espacio colaborativo; desplázate para leer">
+        <div class="space-text space-text-left">
+            <div class="space-wrap" aria-hidden="true"></div>
+            <p>Maniatopia.com es mi enclave puerta al ciberespacio.</p>
+            <p>Si bien nace de un pequeño proyecto: un juego de dados; se convierte en una idea más grande.</p>
+            <p>Maniatopia.com es un espacio con el que pretendo crear una puerta de comunicación en la red, donde:</p>
+            <ul>
+                <li>Albergar y exponer mis proyectos y los de quien así lo desee.</li>
+                <li>Compartir información: esta es poder, si la compartimos aunamos fuerzas y crecemos. Ejemplo: este espacio y proyectos que en él se desarrollan; nunca hubiera sido capaz de darle forma a mis ideas sin esos amigos que me mostraron el camino.</li>
+                <li class="space-collab">Colaborar. Con esto abro mi enclave: maniatopia.com a colaboradores que quieran participar en su desarrollo y crecimiento. Así como me ofrezco colaborador de proyectos que lo requieran.</li>
+            </ul>
+        </div>
+        <div class="space-text space-text-right">
+            <div class="space-wrap" aria-hidden="true"></div>
+            <ul class="space-collab-list"></ul>
+            <p>Se buscan creadores, artistas, jugadores, curiosos, amigos, emprendedores, inconformistas, aburridos, soñadores, inquietos, visionarios, guerreros, poetas y todo tipo de gente que quiera aportar al proyecto o sienta curiosidad por él y quiera seguirlo de cerca.</p>
+            <p class="space-contact-text">Contacta vía:<br><a href="mailto:maniatopia@maniatopia.com" data-help="Escribir a maniatopia@maniatopia.com">maniatopia@maniatopia.com</a><br>o pásate por <a href="https://discord.gg/RnQvtGRNmj" target="_blank" rel="noopener noreferrer" data-help="Abrir Ágora Eleúthera en Discord">Ágora Eleúthera - Maniatopia - Discord</a></p>
+        </div>
+        </div>
+        </div>
+        <div class="space-text space-contact" hidden></div>
+    </div>
+    <svg class="refuge-shadows" aria-hidden="true">
+        <defs>
+            <mask id="refuge-shadow-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" style="mask-type: luminance">
+                <rect width="100%" height="100%" fill="#000"></rect>
+                <g id="refuge-shadow-shapes"></g>
+            </mask>
+        </defs>
+        <rect width="100%" height="100%" fill="#000" opacity="0.45" mask="url(#refuge-shadow-mask)"></rect>
+    </svg>
+    <div class="refuge-stage" id="refuge-stage" role="region" aria-label="Refugio de universos nómadas o confluentes" hidden></div>
+
+    <button class="letter-button" id="letter-button" type="button" aria-label="Abrir la carta de Jan" aria-haspopup="dialog" data-help="Abrir la carta de Jan"></button>
+
+    <dialog class="letter-dialog" id="letter-dialog" aria-label="Carta de Jan">
+        <button class="letter-close" id="letter-close" type="button" aria-label="Cerrar la carta" data-help="Cerrar la carta">×</button>
+        <div class="letter-scroll" id="letter-scroll" tabindex="0" role="region" aria-label="Texto de la carta; desplázate para leer">
+            <div class="letter-columns">
+                <div>
+                    <p>Aún recuerdo allá en mi juventud, descubrir por cuenta propia mediante el dialogo interno, algún conocimiento sobre la realidad que nos es dada.</p>
+                    <p>Por causa de azar si cabe, descubrí que los días de la semana representaban los planetas. <span class="letter-days">Lunes - Luna, Martes - Marte, Miércoles - Mercurio, Jueves - Júpiter, Viernes - Venus, Sábado - Saturno, Domingo - Sol (Sunday).</span></p>
+                    <p>Más tarde, en una edad que entra en la adultez, de manera casual me sobrevino la idea <em>"<span class="letter-question">¿</span>porque no se nos ha enseñado esto en la escuela<span class="letter-question">?</span>"</em> y compartí este conocimiento con mi mejor amigo y su pareja. Desvanecieron mis dudas; <em>"esto sí se enseña en la escuela",</em> me respondieron. Supongo que siempre he tenido tendencia cumulonímbica.</p>
+                    <p>Tengo ya edad de contar años, y recientemente he compartido este conocimiento un par de veces, con gente de mi edad. No conocían esto. Esto me hace preguntarme: <span class="letter-question">¿</span>se enseña esto en la escuela<span class="letter-question">?</span> era solo... <span class="letter-question">¿</span>que aquellos dos amigos de juventud eran gente leída y sagaz que captó ese concepto por mera naturalidad de conocimientos<span class="letter-question">?</span></p>
+                    <p>Soy tan ignorante como el que más, y soy consciente de ello, gracias a grandes hombres como podrían ser Sócrates o Einstein.</p>
+                </div>
+                <div>
+                    <p>Sócrates nos decía <em>"Yo solo sé que no sé nada"</em>. Pues en mi opinión, si no sabía nada, algo intuía. Esto me lo evoca una idea suya <em>"La maldad no existe, solo existe la ignorancia"</em> y ahí Einstein simplificando las cosas; aplicándolas a nuestro campo natural de las cosas llamado sociedad o realidad, dice; <em>"Dos cosas son infinitas: el universo y la estupidez humana; y no estoy seguro de lo primero"</em></p>
+                    <p>Maniatopia nace de mi Locura, Jan. Jan Torres. Soy un ser humano como vosotros, y como tal, poseo alma. Si los que me leéis sois humanos como yo, sabréis que todo ser humano está sometido a ciertas leyes. <span class="letter-question">¿</span>Loco<span class="letter-question">?</span> Todos estamos locos. Solo los más avispados intuyen que es así. Maniatopia nace de preguntas que me llevan a conclusiones inéditas y sorprendentes para mí.</p>
+                    <p>Me pregunto hoy día, cosas como las que me preguntó mi amigo Roberto: <em>"<span class="letter-question">¿</span>Porque el hombre inventó la guerra<span class="letter-question">?</span>"</em>. <em>O, como diría mi amigo Tomás: "<span class="letter-question">¿</span>que demonios estoy haciendo aquí<span class="letter-question">?</span>"</em>.</p>
+                    <p>Y en este punto me obligáis a mencionar a mi amigo Marcial <em>"Si el amor es ciego, no puede dar en el blanco. Nuestro hombre se sentará ahora al pie de algún níspero y deseará que su amada sea esa especie de fruta que llaman manzana las jóvenes, cuando a solas se ríen."</em></p>
+                    <p><em>Dicho esto, bienvenidos sean al reino de Maniatopia. <em>Lugar de la Locura</em>. Siéntanse libres.</em></p>
+                    <p>Atentamente,<br>su servidor;</p>
+                    <p class="letter-signature">Jan Torres</p>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- MENÚ DESPLEGABLE -->
+    <div id="menu-container">
+        <button id="menu-btn" type="button" data-help="Menú de navegación" aria-label="Abrir menú de navegación" aria-controls="menu-dropdown" aria-expanded="false"></button>
+        <div id="menu-dropdown">
+            <a class="nav-home" href="index.test.html" aria-label="Inicio" data-help="Inicio">
+                <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"></path>
+                </svg>
+            </a>
+            <a class="nav-location" href="donde-estoy.test.html">¿Dónde estoy?</a>
+            <a class="nav-universes" href="universos.test.html">Refugio de Universos</a>
+            <a class="nav-symposion" href="https://discord.gg/RnQvtGRNmj" target="_blank" rel="noopener noreferrer"><span class="agora-steel">Ágora Eleúthera</span> <span class="greek" lang="el">ευθέρα ἀγορά</span></a>
+            <a class="nav-contact" href="contacto.test.html">Contacto</a>
+        </div>
+    </div>
+
+    <script>
+        const letterButton = document.getElementById('letter-button');
+        const letterDialog = document.getElementById('letter-dialog');
+        const letterScroll = document.getElementById('letter-scroll');
+
+        function updateLetterFade() {
+            const remaining = letterScroll.scrollHeight - letterScroll.clientHeight - letterScroll.scrollTop;
+            letterScroll.style.setProperty('--fade-top', letterScroll.scrollTop > 1 ? '1.5em' : '0px');
+            letterScroll.style.setProperty('--fade-bottom', remaining > 1 ? '1.5em' : '0px');
+        }
+
+        letterButton.addEventListener('click', () => {
+            letterDialog.showModal();
+            letterScroll.scrollTop = 0;
+            updateLetterFade();
+            document.fonts.ready.then(updateLetterFade);
+        });
+        document.getElementById('letter-close').addEventListener('click', () => letterDialog.close());
+        letterDialog.addEventListener('click', (event) => {
+            if (event.target === letterDialog) letterDialog.close();
+        });
+        letterDialog.addEventListener('close', () => letterButton.focus());
+        letterScroll.addEventListener('scroll', updateLetterFade);
+        window.addEventListener('resize', updateLetterFade);
+
+        const content = document.querySelector('.content');
+        const centralText = document.querySelector('.central-text');
+        const veilCloud = document.querySelector('.veil-cloud g');
+
+        function updateVeilCloud() {
+            const contentRect = content.getBoundingClientRect();
+            const lineHeight = parseFloat(getComputedStyle(centralText).lineHeight);
+            const fontSize = parseFloat(getComputedStyle(centralText).fontSize);
+            const fragment = document.createDocumentFragment();
+
+            content.querySelectorAll('.text-veil').forEach((veil) => {
+                if (getComputedStyle(veil).visibility !== 'visible') return;
+                Array.from(veil.getClientRects()).forEach((rect) => {
+                    if (!rect.width || !rect.height) return;
+
+                    const height = Math.max(lineHeight + fontSize * 0.12, rect.height * 1.04);
+                    const shape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    shape.setAttribute('x', rect.left - contentRect.left);
+                    shape.setAttribute('y', rect.top - contentRect.top + (rect.height - height) / 2);
+                    shape.setAttribute('width', rect.width);
+                    shape.setAttribute('height', height);
+                    shape.setAttribute('rx', fontSize * 0.45);
+                    fragment.appendChild(shape);
+                });
+            });
+
+            veilCloud.replaceChildren(fragment);
+            content.classList.add('has-veil');
+        }
+
+        const blockTexts = Array.from(centralText.querySelectorAll('[data-text-block]'));
+        const blockButtons = Array.from(centralText.querySelectorAll('[data-block]'));
+        const homeDetail = document.getElementById('home-detail');
+        const forumDetail = document.getElementById('forum-detail');
+        const forumPhrase = forumDetail.querySelector('.forum-phrase');
+        const forumTranslation = document.getElementById('forum-translation');
+        const translationTitle = forumTranslation.querySelector('.forum-translation-title');
+        const translationDescription = forumTranslation.querySelector('.forum-translation-description');
+        const forumFrame = document.getElementById('forum-frame');
+        const forumOuroboros = document.getElementById('forum-ouroboros');
+        const forumOuroborosImage = forumOuroboros.querySelector('img');
+        const forumImage = forumFrame.querySelector('img');
+        const artStage = document.getElementById('art-stage');
+        const artImageToggle = document.getElementById('art-image-toggle');
+        const artImage = artStage.querySelector('.art-image');
+        const artError = artStage.querySelector('.art-error');
+        const artInvitation = document.getElementById('art-invitation');
+        const spaceStage = document.getElementById('space-stage');
+        const spacePanel = spaceStage.querySelector('.space-panel');
+        const spacePoster = spaceStage.querySelector('.space-poster');
+        const spaceLeft = spaceStage.querySelector('.space-text-left');
+        const spaceRight = spaceStage.querySelector('.space-text-right');
+        const spaceCollab = spaceStage.querySelector('.space-collab');
+        const spaceLeftList = spaceLeft.querySelector('ul');
+        const spaceCollabList = spaceRight.querySelector('.space-collab-list');
+        const spaceScroll = spaceStage.querySelector('.space-scroll');
+        const spaceContact = spaceStage.querySelector('.space-contact');
+        const spaceContactText = spaceStage.querySelector('.space-contact-text');
+        const mobileSpaceTextSizeIncrease = 2 * 96 / 72;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const phrases = [
+            'Universitas litterarum',
+            'In varietate concordia',
+            'Scientia et Ingenium',
+            ['Omnes artes quae ad', 'humanitatem pertinent'],
+            '1 + 1 = 3'
+        ];
+        const translations = [
+            {
+                title: 'Conjunto de las letras y las ciencias',
+                lines: ['fórmula clásica que define a la universidad', 'como el lugar donde convergen todas', 'las ramas del saber humano']
+            },
+            {
+                title: 'Unidos en la diversidad',
+                lines: ['armonía entre distintas disciplinas y talentos']
+            },
+            {
+                title: 'Conocimiento e ingenio',
+                lines: ['unir el saber teórico con la capacidad creativa y práctica']
+            },
+            {
+                title: 'Todas las artes que pertenecen a la humanidad',
+                lines: ['Inspirado en Cicerón, resume la idea de que todos los conocimientos están conectados entre sí']
+            },
+            {
+                title: 'La unión hace la fuerza',
+                lines: ['Debate, parlamento, foro, comunicación.']
+            }
+        ];
+        const pictures = [
+            { src: 'assets/images/Bombilla-1-original.jpg', alt: 'Dibujo original de una bombilla', color: '#151515' },
+            { src: 'assets/images/Bombilla-2-replica.jpg', alt: 'Réplica del dibujo de la bombilla', color: '#899fa0' },
+            { src: 'assets/images/Bombilla-3-Idea.jpg', alt: 'La idea de la bombilla', color: '#d99a43' }
+        ];
+        const artPictures = [
+            '11093435196_694b5129ca_c.jpg',
+            '12019-istanbul-168774_1920.jpg',
+            '1280px-El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg',
+            '1tamara2-ai-generated-8928207_1920.jpg',
+            '2237646356_d07dc284c3_w.jpg',
+            '4428248705_b82c45c1cf_w.jpg',
+            '55651212433_40e5c08639_w.jpg',
+            '960px-Albert_Robida_-_Journéé_des_Barricades_(1588).jpg',
+            '960px-Arthur_Rackham_(Hudson)_P59.jpg',
+            '960px-Bergaporten_by_John_Bauer_1918.jpg',
+            '960px-Gustave_Doré_-_Dante_Alighieri_-_Inferno_-_Plate_65_(Canto_XXXI_-_The_Titans).jpg',
+            '960px-Honoré_Daumier_017_(Don_Quixote).jpg',
+            '960px-Honoré_Daumier_032.jpg',
+            '960px-IMPOSSIBLE_(Winsor_McCay_cartoon).jpg',
+            '960px-John_Bauer,_1911_(cropped).jpg',
+            '960px-John_Martin_001.jpg',
+            '960px-Mona_Lisa.jpg',
+            '960px-Peter_Pan-Arthur_Rackham-065.jpg',
+            '960px-Peter_Pan-Arthur_Rackham-127.jpg',
+            '960px-Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg',
+            '960px-The_Creation_of_Adam_perspective_fix.jpg',
+            '960px-The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg',
+            '960px-The_Power_Trust_(Winsor_McCay_editorial_cartoon).jpg',
+            'adrianna-geo-1rBg5YSi00c-unsplash.jpg',
+            'Alenza-Soup.jpg',
+            'amazingartwork-violin-8778026_1920.png',
+            'bhaavchitrak0-classical-dance-10338211_1920.jpg',
+            'brflorindo-rome-4929201_1920.jpg',
+            'charly3d-automobile-2395663_1920.jpg',
+            'chiemseherin-sculpture-9638327_1920.jpg',
+            'chiemseherin-statue-8342978_1920.jpg',
+            'creativecanvasdesign-japan-9862896_1920.png',
+            'creativecanvasdesign-japan-9868243_1920.png',
+            'deeznutz1-ai-generated-8201617_1920.png',
+            'dimitrisvetsikas1969-pinacoteca-di-brera-5054731_1920.jpg',
+            'engin_akyurt-sculpture-5524973_1920.jpg',
+            'gdj-alphabet-4261245_1920.png',
+            'gdj-horse-5602737_1920.png',
+            'gdj-julius-caesar-4877717_1920.png',
+            'gdj-mandala-2031287_1920.png',
+            'gdj-nymph-7148286_1920.png',
+            'gdj-roses-5130420_1920.png',
+            'gdj-vintage-4283035_1920.png',
+            'gdj-vintage-4746779_1920.png',
+            'gdj-woman-4411120_1920.png',
+            'geralt-silhouette-10250532_1920.png',
+            'geralt-violin-67412_1920.jpg',
+            'hansuan_fabregas-ai-generated-8402323_1920.jpg',
+            'Historieta_còmica_de_Tomàs_Padró,_publicada_a_La_Flaca,_núm._44_(8_maig_1870).jpg',
+            'janeb13-athens-art-school-1143741_1920.jpg',
+            'jerome82-statue-of-david-7491994_1920.jpg',
+            'jossy_justino-mosaic-5635689_1920.jpg',
+            'mikewildadventure-statue-8062788_1920.jpg',
+            'mythologyart-greek-poet-8778472_1920.png',
+            'neelam279-sheet-music-10464354_1920.jpg',
+            'nickype-woman-9364990_1920.jpg',
+            'openclipart-vectors-ballerina-2024547_1920.png',
+            'openclipart-vectors-fiat-1296838_1920.png',
+            'patolenin-venus-de-milo-7096270_1920.jpg',
+            'purriso-ai-generated-9735170_1920.jpg',
+            'ralf1403-piano-9961921_1920.jpg',
+            'svetlanakv-pen-drawing-1019137_1920.jpg',
+            'tylijura-audience-10363726_1920.jpg',
+            'wikiimages-picture-1247354_1920.jpg'
+        ];
+        let activeBlock = null;
+        let cycleTimer = null;
+        let cycleStart = 0;
+        let phraseIndex = -1;
+        let pictureIndex = -1;
+        let artTimer = null;
+        let artOrder = [];
+        let artIndex = 0;
+        let artPlaying = false;
+        let artLoadId = 0;
+        let artInvitationAnimation = null;
+        const highlightTimers = new Map();
+
+        function setBlockHighlight(block, highlighted) {
+            const targets = new Set();
+            blockTexts
+                .filter((text) => text.dataset.textBlock === block)
+                .forEach((text) => {
+                    targets.add(text);
+                    text.querySelectorAll('.text-veil').forEach((child) => targets.add(child));
+                });
+            targets.forEach((target) => target.classList.toggle('text-block-highlight', highlighted));
+        }
+
+        function flashBlockHighlight(block) {
+            window.clearTimeout(highlightTimers.get(block));
+            setBlockHighlight(block, true);
+            highlightTimers.set(block, window.setTimeout(() => {
+                setBlockHighlight(block, false);
+                highlightTimers.delete(block);
+            }, 1000));
+        }
+
+        function clearBlockHighlights() {
+            highlightTimers.forEach((timer) => window.clearTimeout(timer));
+            highlightTimers.clear();
+            blockTexts.forEach((text) => {
+                text.classList.remove('text-block-highlight');
+                text.querySelectorAll('.text-veil.text-block-highlight').forEach((child) => {
+                    child.classList.remove('text-block-highlight');
+                });
+            });
+        }
+
+        blockTexts.forEach((text) => text.setAttribute('aria-hidden', 'true'));
+
+        function layoutBlocks() {
+            const root = centralText.getBoundingClientRect();
+            const lineHeight = parseFloat(getComputedStyle(centralText).lineHeight);
+            blockButtons.forEach((button) => {
+                const rects = blockTexts
+                    .filter((text) => text.dataset.textBlock === button.dataset.block && text.getClientRects().length)
+                    .map((text) => text.getBoundingClientRect());
+                if (!rects.length) return;
+                const left = Math.min(...rects.map((rect) => rect.left));
+                const right = Math.max(...rects.map((rect) => rect.right));
+                const top = Math.min(...rects.map((rect) => rect.top));
+                const bottom = Math.max(...rects.map((rect) => rect.bottom));
+                button.style.left = (left - root.left) + 'px';
+                button.style.top = (top - root.top) + 'px';
+                button.style.width = (right - left) + 'px';
+                button.style.height = (bottom - top) + 'px';
+            });
+
+            const forumLine = blockTexts.find((text) => text.dataset.textBlock === 'forum').getBoundingClientRect();
+            const forumTop = forumLine.top - root.top - (lineHeight - forumLine.height) / 2;
+            homeDetail.style.top = forumTop + 'px';
+            if (!forumTranslation.hidden && forumPhrase.textContent && translationTitle.textContent) {
+                const gap = 30;
+                forumPhrase.style.fontSize = '';
+                forumTranslation.style.fontSize = '';
+                translationDescription.classList.remove('is-larger');
+                const phraseRange = document.createRange();
+                phraseRange.selectNodeContents(forumPhrase);
+                const positionPhrase = () => {
+                    forumDetail.style.bottom = '0px';
+                    const rects = Array.from(phraseRange.getClientRects()).filter((rect) => rect.width && rect.height);
+                    forumDetail.style.bottom = (Math.max(...rects.map((rect) => rect.bottom)) - forumLine.top + gap) + 'px';
+                    return Array.from(phraseRange.getClientRects()).filter((rect) => rect.width && rect.height);
+                };
+                const phraseRects = positionPhrase();
+                const phraseTop = Math.min(...phraseRects.map((rect) => rect.top));
+                if (phraseTop < 8) {
+                    const phraseBottom = Math.max(...phraseRects.map((rect) => rect.bottom));
+                    const available = Math.max(0, forumLine.top - gap - 8);
+                    const scale = Math.min(1, available / (phraseBottom - phraseTop));
+                    forumPhrase.style.fontSize = Math.max(10, parseFloat(getComputedStyle(forumPhrase).fontSize) * scale) + 'px';
+                    positionPhrase();
+                }
+                const positionTranslation = () => {
+                    forumTranslation.style.top = '0px';
+                    const titleRange = document.createRange();
+                    titleRange.selectNodeContents(translationTitle);
+                    forumTranslation.style.top = (forumLine.bottom + gap - titleRange.getBoundingClientRect().top) + 'px';
+                };
+                positionTranslation();
+
+                if (forumImage.complete && forumImage.naturalWidth) {
+                    const frame = forumFrame.getBoundingClientRect();
+                    const ouroboros = forumOuroboros.getBoundingClientRect();
+                    const walker = document.createTreeWalker(forumTranslation, NodeFilter.SHOW_TEXT);
+                    let node;
+                    let overlapsFrame = false;
+                    while ((node = walker.nextNode())) {
+                        const range = document.createRange();
+                        range.selectNodeContents(node);
+                        overlapsFrame = overlapsFrame || Array.from(range.getClientRects()).some((rect) =>
+                            rect.width && rect.height && [frame, ouroboros].some((box) => box.width &&
+                                rect.left < box.right && rect.right > box.left && rect.top < box.bottom && rect.bottom > box.top)
+                        );
+                    }
+                    if (overlapsFrame) {
+                        const canvas = document.createElement('canvas');
+                        const context = canvas.getContext('2d');
+                        context.font = getComputedStyle(translationTitle).font;
+                        let widest = context.measureText(translationTitle.textContent).width;
+                        context.font = getComputedStyle(translationDescription).font;
+                        Array.from(translationDescription.children).forEach((line) => {
+                            widest = Math.max(widest, context.measureText(line.textContent).width);
+                        });
+                        const available = Math.max(0, Math.min(frame.left - window.innerWidth / 2, window.innerWidth / 2 - ouroboros.right) * 2 - 16);
+                        const scale = Math.min(1, available / widest);
+                        forumTranslation.style.fontSize = (parseFloat(getComputedStyle(forumTranslation).fontSize) * scale) + 'px';
+                        positionTranslation();
+                    }
+                }
+                if (window.matchMedia('(max-width: 768px)').matches) {
+                    const lines = Array.from(translationDescription.children);
+                    const lineCount = (line) => {
+                        const range = document.createRange();
+                        range.selectNodeContents(line);
+                        return range.getClientRects().length;
+                    };
+                    const originalLineCounts = lines.map(lineCount);
+                    translationDescription.classList.add('is-larger');
+                    const frame = forumFrame.getBoundingClientRect();
+                    const ouroboros = forumOuroboros.getBoundingClientRect();
+                    const walker = document.createTreeWalker(forumTranslation, NodeFilter.SHOW_TEXT);
+                    let node;
+                    let doesNotFit = phraseIndex === 0 && lines.some((line, index) => lineCount(line) > originalLineCounts[index]);
+                    while ((node = walker.nextNode())) {
+                        const range = document.createRange();
+                        range.selectNodeContents(node);
+                        doesNotFit = doesNotFit || Array.from(range.getClientRects()).some((rect) =>
+                            rect.width && rect.height && (
+                                rect.left < 0 || rect.right > window.innerWidth || rect.top < 0 || rect.bottom > window.innerHeight ||
+                                (forumImage.complete && forumImage.naturalWidth && rect.left < frame.right &&
+                                    rect.right > frame.left && rect.top < frame.bottom && rect.bottom > frame.top) ||
+                                (ouroboros.width && rect.left < ouroboros.right && rect.right > ouroboros.left &&
+                                    rect.top < ouroboros.bottom && rect.bottom > ouroboros.top)
+                            )
+                        );
+                    }
+                    if (doesNotFit) translationDescription.classList.remove('is-larger');
+                }
+            }
+            layoutSpace();
+            updateVeilCloud();
+        }
+
+        function placeBox(element, box) {
+            element.style.left = box.x + 'px';
+            element.style.top = box.y + 'px';
+            element.style.width = box.w + 'px';
+            element.style.height = box.h + 'px';
+        }
+
+        // Mobile: place the contact beside the poster and give the text block the full upper area.
+        function layoutMobileTexts(area, viewportWidth) {
+            const size = Math.min(22, Math.max(16, viewportWidth * 0.052));
+            const mobileSize = size + mobileSpaceTextSizeIncrease;
+            [spaceLeft, spaceRight].forEach((element) => {
+                ['left', 'top', 'width', 'height', 'overflowY', 'pointerEvents', 'clipPath'].forEach((property) => { element.style[property] = ''; });
+                element.style.fontSize = mobileSize + 'px';
+            });
+            spacePanel.style.left = area.x + 'px';
+            spacePanel.style.width = area.w + 'px';
+            spaceScroll.style.height = 'auto';
+            spaceScroll.style.height = Math.min(spaceScroll.scrollHeight, Math.max(0, area.h)) + 'px';
+            spacePanel.style.top = area.y + 'px';
+            return size;
+        }
+
+        function layoutMobileContact(area, ratio, textSize, gap) {
+            const posterWidth = Math.max(0, Math.min(area.h * ratio, area.w * 0.45));
+            const posterHeight = posterWidth / ratio;
+            const contactWidth = Math.max(0, area.w - posterWidth - gap);
+            const compact = area.h < 80;
+            spaceContact.classList.toggle('space-contact-compact', compact);
+            spaceContact.style.padding = compact ? '0.1em 0.35em' : '';
+            spaceContact.style.lineHeight = compact ? '1.1' : '';
+            let contactFontSize = compact ? Math.min(14, textSize * 0.82) : Math.max(14, textSize * 0.82);
+            spaceContact.style.fontSize = contactFontSize + 'px';
+            spaceContact.style.width = contactWidth + 'px';
+            spaceContact.style.height = 'auto';
+            let contactHeight = spaceContact.offsetHeight;
+            if (compact && contactHeight > area.h) {
+                contactFontSize = Math.max(10, contactFontSize * area.h / contactHeight);
+                spaceContact.style.fontSize = contactFontSize + 'px';
+                contactHeight = spaceContact.offsetHeight;
+            }
+
+            placeBox(spacePoster, {
+                x: area.x,
+                y: area.y + Math.max(0, (area.h - posterHeight) / 2),
+                w: posterWidth,
+                h: posterHeight
+            });
+            placeBox(spaceContact, {
+                x: area.x + posterWidth + gap,
+                y: area.y + Math.max(0, (area.h - contactHeight) / 2),
+                w: contactWidth,
+                h: contactHeight
+            });
+        }
+
+        function layoutSpace() {
+            if (spaceStage.hidden) return;
+            const margin = 8;
+            const gap = 12;
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const ratio = spacePoster.width / spacePoster.height;
+            const centralStyle = getComputedStyle(centralText);
+            const lineHeight = parseFloat(centralStyle.lineHeight);
+            const fontSize = parseFloat(centralStyle.fontSize);
+            const veils = blockTexts
+                .filter((text) => text.dataset.textBlock === 'space' && text.getClientRects().length)
+                .flatMap((text) => Array.from(text.getClientRects()))
+                .filter((rect) => rect.width && rect.height)
+                .map((rect) => {
+                    const height = Math.max(lineHeight + fontSize * 0.12, rect.height * 1.04);
+                    return { left: rect.left, right: rect.right, top: rect.top + (rect.height - height) / 2, bottom: rect.top + (rect.height + height) / 2 };
+                });
+            if (!veils.length) return;
+            const block = {
+                left: Math.min(...veils.map((rect) => rect.left)),
+                right: Math.max(...veils.map((rect) => rect.right)),
+                top: Math.min(...veils.map((rect) => rect.top)),
+                bottom: Math.max(...veils.map((rect) => rect.bottom))
+            };
+            const mobile = window.matchMedia('(max-width: 768px)').matches;
+            // On PC «Colaborar» moves to the top of the right text to balance both columns.
+            (mobile ? spaceLeftList : spaceCollabList).append(spaceCollab);
+            // On mobile «Contacta vía» sits beside the poster; on PC it stays in the right column.
+            (mobile ? spaceContact : spaceRight).append(spaceContactText);
+            spaceContact.hidden = !mobile;
+            if (mobile) spaceScroll.tabIndex = 0;
+            else spaceScroll.removeAttribute('tabindex');
+            const maxSize = mobile ? 32 : 40;
+
+            if (mobile) {
+                const belowTop = block.bottom + gap;
+                const bottomArea = {
+                    x: margin,
+                    y: belowTop,
+                    w: viewportWidth - 2 * margin,
+                    h: Math.max(0, viewportHeight - margin - belowTop)
+                };
+                const textSize = layoutMobileTexts({
+                    x: margin,
+                    y: margin,
+                    w: viewportWidth - 2 * margin,
+                    h: block.top - gap - margin
+                }, viewportWidth);
+                layoutMobileContact(bottomArea, ratio, textSize, gap);
+                return;
+            }
+
+            const layoutFor = (scale) => {
+                const areaHeight = block.top - gap - margin;
+                const posterWidth = Math.min(areaHeight * ratio, viewportWidth * 0.36) * scale;
+                const posterHeight = posterWidth / ratio;
+                const posterX = (viewportWidth - posterWidth) / 2;
+                const rightX = posterX + posterWidth + gap;
+                const height = viewportHeight - 2 * margin;
+                return {
+                    poster: { x: posterX, y: margin + (areaHeight - posterHeight) / 2, w: posterWidth, h: posterHeight },
+                    left: { x: margin, y: margin, w: posterX - gap - margin, h: height, side: 'left' },
+                    right: { x: rightX, y: margin, w: viewportWidth - margin - rightX, h: height, side: 'right' }
+                };
+            };
+
+            // Side texts reach the bottom of the screen, stepping around each line of the block 5 title.
+            const shapeColumn = (element, box, top) => {
+                const style = getComputedStyle(element);
+                const padX = parseFloat(style.paddingLeft);
+                const padY = parseFloat(style.paddingTop);
+                const bands = veils.map((rect) => ({
+                    top: rect.top - gap - top,
+                    bottom: rect.bottom + gap - top,
+                    depth: box.side === 'left' ? box.x + box.w - (rect.left - gap) : rect.right + gap - box.x
+                })).filter((band) => band.depth > 0);
+                const height = box.y + box.h - top;
+                const stops = [...new Set([0, height, ...bands.flatMap((band) => [band.top, band.bottom])])]
+                    .filter((y) => y >= 0 && y <= height)
+                    .sort((a, b) => a - b);
+                const steps = stops.slice(1).map((bottom, index) => {
+                    const middle = (stops[index] + bottom) / 2;
+                    const depth = Math.min(box.w, Math.max(0, ...bands.filter((band) => band.top <= middle && band.bottom >= middle).map((band) => band.depth)));
+                    return { top: stops[index], bottom, depth };
+                });
+                const wrap = element.querySelector('.space-wrap');
+                const innerWidth = box.w - 2 * padX;
+                const edge = (step) => (box.side === 'left' ? innerWidth - step.depth : step.depth);
+                const outer = box.side === 'left' ? innerWidth : 0;
+                const points = steps.flatMap((step) => [[edge(step), step.top - padY], [edge(step), step.bottom - padY]]);
+                wrap.style.width = innerWidth + 'px';
+                wrap.style.height = Math.max(0, height - 2 * padY) + 'px';
+                wrap.style.shapeOutside = `polygon(${[[outer, -padY], ...points, [outer, height]].map(([x, y]) => `${x}px ${y}px`).join(', ')})`;
+                return steps;
+            };
+
+            const clipColumn = (element, box, steps) => {
+                const height = element.offsetHeight;
+                if (!steps.some((step) => step.depth && step.top < height)) {
+                    element.style.clipPath = '';
+                    return;
+                }
+                const edge = (step) => (box.side === 'left' ? box.w - step.depth : step.depth);
+                const outer = box.side === 'left' ? 0 : box.w;
+                const points = steps.filter((step) => step.top < height)
+                    .flatMap((step) => [[edge(step), step.top], [edge(step), Math.min(step.bottom, height)]]);
+                const corner = box.side === 'left' ? [[0, 0]] : [[box.w, 0]];
+                const ordered = box.side === 'left' ? [...corner, ...points, [outer, height]] : [...corner, [outer, height], ...points.reverse()];
+                element.style.clipPath = `polygon(${ordered.map(([x, y]) => `${x}px ${y}px`).join(', ')})`;
+            };
+
+            const contentHeight = (element) => {
+                const top = element.getBoundingClientRect().top;
+                const bottom = Math.max(...Array.from(element.children)
+                    .filter((child) => !child.classList.contains('space-wrap') && child.getClientRects().length)
+                    .map((child) => child.getBoundingClientRect().bottom));
+                return bottom - top + parseFloat(getComputedStyle(element).paddingBottom);
+            };
+
+            const fitColumn = (element, box) => {
+                element.style.left = box.x + 'px';
+                element.style.top = box.y + 'px';
+                element.style.width = box.w + 'px';
+                element.style.height = 'auto';
+                element.style.clipPath = '';
+                const fits = (size) => {
+                    element.style.fontSize = size + 'px';
+                    shapeColumn(element, box, box.y);
+                    return contentHeight(element) <= box.h && element.scrollWidth <= element.clientWidth + 1;
+                };
+                if (box.w < 40 || !fits(8)) return 0;
+                let low = 8;
+                let high = maxSize;
+                while (high - low > 0.25) {
+                    const middle = (low + high) / 2;
+                    if (fits(middle)) low = middle;
+                    else high = middle;
+                }
+                return low;
+            };
+
+            const placeColumn = (element, box, size) => {
+                element.style.left = box.x + 'px';
+                element.style.width = box.w + 'px';
+                element.style.overflowY = '';
+                element.style.pointerEvents = '';
+                element.style.fontSize = size + 'px';
+                const settle = (top) => {
+                    element.style.top = top + 'px';
+                    element.style.height = 'auto';
+                    const steps = shapeColumn(element, box, top);
+                    const height = contentHeight(element);
+                    element.querySelector('.space-wrap').style.height = Math.max(0, height - 2 * parseFloat(getComputedStyle(element).paddingTop)) + 'px';
+                    element.style.height = height + 'px';
+                    return { steps, height };
+                };
+                const result = settle(box.y);
+                clipColumn(element, box, result.steps);
+            };
+
+            const readableSize = 16;
+            let best = null;
+            for (const scale of [1, 0.9, 0.8, 0.7, 0.6, 0.5]) {
+                const layout = layoutFor(scale);
+                layout.size = Math.min(fitColumn(spaceLeft, layout.left), fitColumn(spaceRight, layout.right));
+                if (!best || layout.size > best.size) best = layout;
+                if (layout.size >= readableSize) {
+                    best = layout;
+                    break;
+                }
+            }
+
+            placeBox(spacePoster, best.poster);
+            [[spaceLeft, best.left], [spaceRight, best.right]].forEach(([element, box]) => {
+                if (best.size) {
+                    placeColumn(element, box, best.size);
+                    return;
+                }
+                // Last resort on extremely small screens: keep all content reachable.
+                element.style.fontSize = '8px';
+                shapeColumn(element, box, box.y);
+                element.style.clipPath = '';
+                placeBox(element, box);
+                element.style.overflowY = 'auto';
+                element.style.pointerEvents = 'auto';
+            });
+        }
+
+        function updateForumCycle() {
+            const elapsed = performance.now() - cycleStart;
+            const phraseInterval = 3000;
+            const pictureInterval = 1250;
+            const nextPhrase = reducedMotion.matches ? 0 : Math.floor(elapsed / phraseInterval) % phrases.length;
+            const nextPicture = reducedMotion.matches ? 0 : Math.floor(elapsed / pictureInterval) % pictures.length;
+            if (nextPhrase !== phraseIndex) {
+                const phrase = phrases[nextPhrase];
+                forumPhrase.classList.toggle('forum-phrase-long', Array.isArray(phrase));
+                if (Array.isArray(phrase)) {
+                    forumPhrase.replaceChildren(document.createTextNode(phrase[0]), document.createElement('br'), document.createTextNode(phrase[1]));
+                } else {
+                    forumPhrase.textContent = phrase;
+                }
+                const translation = translations[nextPhrase];
+                translationTitle.textContent = translation.title;
+                const lines = translation.lines.map((text) => {
+                    const line = document.createElement('div');
+                    line.textContent = text;
+                    return line;
+                });
+                translationDescription.replaceChildren(...lines);
+                phraseIndex = nextPhrase;
+                layoutBlocks();
+            }
+            if (nextPicture !== pictureIndex) {
+                forumImage.src = pictures[nextPicture].src;
+                forumImage.alt = pictures[nextPicture].alt;
+                forumFrame.style.borderColor = pictures[nextPicture].color;
+                pictureIndex = nextPicture;
+            }
+            if (!reducedMotion.matches) {
+                cycleTimer = window.setTimeout(updateForumCycle, Math.max(1, Math.min(
+                    phraseInterval - elapsed % phraseInterval,
+                    pictureInterval - elapsed % pictureInterval
+                )));
+            }
+        }
+
+        function setArtPlaying(playing) {
+            artPlaying = playing;
+            window.clearTimeout(artTimer);
+            artLoadId++;
+            artImageToggle.setAttribute('aria-pressed', String(playing));
+            artImageToggle.dataset.help = playing ? 'Pausar pase de imágenes' : 'Reanudar pase de imágenes';
+            if (playing) artTimer = window.setTimeout(advanceArt, 1000);
+        }
+
+        function showArt(index) {
+            artIndex = index;
+            artImage.classList.remove('is-expanded');
+            artImage.style.removeProperty('width');
+            artImage.style.removeProperty('height');
+            artImage.src = 'assets/images/cocina de arte/' + artOrder[index];
+            artImage.alt = 'Obra ' + (index + 1) + ' de ' + artOrder.length;
+        }
+
+        // Avoids starting a new loop with the photo that ended the previous one.
+        function shuffledArt(previous) {
+            const order = [...artPictures];
+            for (let index = order.length - 1; index > 0; index--) {
+                const other = Math.floor(Math.random() * (index + 1));
+                [order[index], order[other]] = [order[other], order[index]];
+            }
+            if (order.length > 1 && order[0] === previous) {
+                const other = 1 + Math.floor(Math.random() * (order.length - 1));
+                [order[0], order[other]] = [order[other], order[0]];
+            }
+            return order;
+        }
+
+        function shuffleArt() {
+            artOrder = shuffledArt();
+        }
+
+        function fitArtImage() {
+            if (!artImage.naturalWidth || !artImage.naturalHeight) return;
+            if (Math.max(artImage.naturalWidth, artImage.naturalHeight) <= 800) return;
+
+            const scale = Math.min(
+                (window.innerWidth - 16) / artImage.naturalWidth,
+                (window.innerHeight - 16) / artImage.naturalHeight
+            );
+            artImage.style.width = Math.round(artImage.naturalWidth * scale) + 'px';
+            artImage.style.height = Math.round(artImage.naturalHeight * scale) + 'px';
+            artImage.classList.add('is-expanded');
+        }
+
+        function advanceArt() {
+            let order = artOrder;
+            let next = artIndex + 1;
+            if (next >= order.length) {
+                order = shuffledArt(artOrder[artIndex]);
+                next = 0;
+            }
+            const loadId = ++artLoadId;
+            const image = new Image();
+            image.onload = () => {
+                if (!artPlaying || loadId !== artLoadId) return;
+                artOrder = order;
+                showArt(next);
+                artTimer = window.setTimeout(advanceArt, 1000);
+            };
+            image.onerror = () => {
+                if (!artPlaying || loadId !== artLoadId) return;
+                setArtPlaying(false);
+                artError.textContent = 'No se pudo cargar la siguiente imagen: ' + order[next];
+                artError.hidden = false;
+            };
+            image.src = 'assets/images/cocina de arte/' + order[next];
+        }
+
+        const refugeStage = document.getElementById('refuge-stage');
+        const refugeShadows = document.querySelector('.refuge-shadows');
+        const refugeShadowShapes = document.getElementById('refuge-shadow-shapes');
+        const refugePhrases = [
+            { text: 'Soporte digital de proyectos' },
+            { text: 'Refugio para almas cansadas' },
+            { text: 'Recinto de esparcimiento' },
+            { text: 'Alma en tránsito' },
+            { text: 'Huésped del viento, Peregrino de cobijo' },
+            { text: 'Ventana de exposición' },
+            { text: 'Baluarte de ideas. Azote de la propiedad' },
+            { text: 'Si vis pacem, para bellum', italic: true, lang: 'la' },
+            { text: 'Ariete de murallas' },
+            { text: 'Taller alquímico' },
+            { text: 'Tempus Fugit', italic: true, lang: 'la' },
+            { text: 'Conocimiento: el único bien que crece al compartirse', italic: true },
+            { text: 'Taller creativo artesano binario' },
+            { text: 'Taller de videojuegos' },
+            { text: '¡ROL!' },
+            { text: 'Ars longa, vita brevis', italic: true, lang: 'la' },
+            { text: 'Puerta estelar' },
+            { text: 'Vitrina de proyectos' },
+            { text: 'Nido de curiosos' },
+            { text: 'Punto de contacto web' },
+            { text: 'Dale descanso a tus proyectos aquí' },
+            { text: 'Guia o asesoramiento? pregunta' },
+            { text: 'Las gallinas que entran, por las que salen' },
+            { text: 'En la medida está la virtud' },
+            { text: 'Y escondido en el fondo de la mochila, en una caja chata de madera, un tesoro que iba mermando: un poco de sal.', lifetimeBonus: 0.5 },
+            { text: '"Era un niño que soñaba"', italic: true },
+            { text: '"Estás más cerca de casa de lo que crees. Pues el hogar es un reflejo del corazón, un reflejo que estás empezando a comprender."', italic: true },
+            { text: '"Fantasía no tiene fronteras —respondió el centauro—, no está en ningún lugar y está en todas partes."', italic: true },
+            { text: '"PREFIERO AU REVOIR"', italic: true },
+            { text: '"En un lugar de la Mancha, de cuyo nombre no quiero acordarme"', italic: true },
+            { text: '"Y en las noches de luna imaginaria\nsueña con la mujer imaginaria\nque le brindó su amor imaginario\nvuelve a sentir ese mismo dolor\nese mismo placer imaginario\ny vuelve a palpitar\nel corazón del hombre imaginario."', italic: true, fixedLines: true, splitAfterLine: 3, lifetimeBonus: 0.9 },
+            { text: '"However far away\nI will always love you"', italic: true, fixedLines: true, lang: 'en' }
+        ];
+        const refugeFonts = [
+            { family: "'Fredericka the Great', cursive", weight: 400 },
+            { family: "'Merienda', cursive", weight: 400 },
+            { family: "'Old Newspaper Types', serif", weight: 400 },
+            { family: "'Kaushan Script', cursive", weight: 400 },
+            { family: "'Cinzel', serif", weight: 700 },
+            { family: "'Cinzel Decorative', serif", weight: 700 },
+            { family: "'GFS Didot', serif", weight: 400 },
+            { family: "'Orbitron', sans-serif", weight: 700 },
+            { family: "'Special Elite', monospace", weight: 400 }
+        ];
+        const refugeLifetime = 3.7;
+        const refugeTrioBonus = 0.8;
+        const refugeGapMin = 1.5;
+        const refugeGapMax = 2.8;
+        let refugeOrder = [];
+        let refugeCursor = 0;
+        let refugeLastGroup = [];
+        let refugeTimer = null;
+        let refugeRun = 0;
+        let refugeResizeTimer = null;
+        let refugeShadowFrame = null;
+
+        const randomItem = (items) => items[Math.floor(Math.random() * items.length)];
+
+        // Trace the union before rounding, so inward and outward corners use the same circular arcs.
+        function refugeShadowOutline(rects, radius) {
+            const xs = [...new Set(rects.flatMap((rect) => [rect.left, rect.right]))].sort((a, b) => a - b);
+            const ys = [...new Set(rects.flatMap((rect) => [rect.top, rect.bottom]))].sort((a, b) => a - b);
+            const width = xs.length - 1;
+            const height = ys.length - 1;
+            const cells = new Uint8Array(width * height);
+            const xIndex = new Map(xs.map((x, index) => [x, index]));
+            const yIndex = new Map(ys.map((y, index) => [y, index]));
+            rects.forEach((rect) => {
+                for (let y = yIndex.get(rect.top); y < yIndex.get(rect.bottom); y++) {
+                    cells.fill(1, y * width + xIndex.get(rect.left), y * width + xIndex.get(rect.right));
+                }
+            });
+            const edges = [];
+            const outgoing = new Map();
+            const addEdge = (from, to, direction) => {
+                if (!outgoing.has(from)) outgoing.set(from, []);
+                outgoing.get(from).push(edges.length);
+                edges.push({ from, to, direction });
+            };
+            const stride = width + 1;
+            for (let y = 0; y < height; y++) {
+                for (let x = 0; x < width; x++) {
+                    if (!cells[y * width + x]) continue;
+                    const node = y * stride + x;
+                    if (!y || !cells[(y - 1) * width + x]) addEdge(node, node + 1, 0);
+                    if (x === width - 1 || !cells[y * width + x + 1]) addEdge(node + 1, node + 1 + stride, 1);
+                    if (y === height - 1 || !cells[(y + 1) * width + x]) addEdge(node + 1 + stride, node + stride, 2);
+                    if (!x || !cells[y * width + x - 1]) addEdge(node + stride, node, 3);
+                }
+            }
+            const visited = new Set();
+            const paths = [];
+            edges.forEach((first, firstIndex) => {
+                if (visited.has(firstIndex)) return;
+                const points = [];
+                let index = firstIndex;
+                while (true) {
+                    const edge = edges[index];
+                    visited.add(index);
+                    points.push({ x: xs[edge.from % stride], y: ys[Math.floor(edge.from / stride)] });
+                    if (edge.to === first.from) break;
+                    // Keep diagonally touching contours separate by taking the rightmost turn.
+                    const priority = [1, 0, 3, 2];
+                    const next = outgoing.get(edge.to).filter((candidate) => !visited.has(candidate))
+                        .sort((a, b) => priority[(edges[a].direction - edge.direction + 4) % 4]
+                            - priority[(edges[b].direction - edge.direction + 4) % 4])[0];
+                    if (next === undefined) throw new Error('No se pudo cerrar el contorno de la sombra del Refugio.');
+                    index = next;
+                }
+                const corners = points.filter((point, i) => {
+                    const prev = points[(i + points.length - 1) % points.length];
+                    const next = points[(i + 1) % points.length];
+                    return (point.x - prev.x) * (next.y - point.y) !== (point.y - prev.y) * (next.x - point.x);
+                }).map((point, i, polygon) => {
+                    const prev = polygon[(i + polygon.length - 1) % polygon.length];
+                    const next = polygon[(i + 1) % polygon.length];
+                    const before = Math.hypot(point.x - prev.x, point.y - prev.y);
+                    const after = Math.hypot(next.x - point.x, next.y - point.y);
+                    const r = Math.min(radius, before / 2, after / 2);
+                    return {
+                        start: `${point.x + (prev.x - point.x) * r / before} ${point.y + (prev.y - point.y) * r / before}`,
+                        end: `${point.x + (next.x - point.x) * r / after} ${point.y + (next.y - point.y) * r / after}`,
+                        radius: r,
+                        sweep: (point.x - prev.x) * (next.y - point.y) - (point.y - prev.y) * (next.x - point.x) > 0 ? 1 : 0
+                    };
+                });
+                paths.push(corners.map((corner, i) => `${i ? 'L' : 'M'} ${corner.start} A ${corner.radius} ${corner.radius} 0 0 ${corner.sweep} ${corner.end}`).join(' ') + ' Z');
+            });
+            return paths.join(' ');
+        }
+
+        // Each luminance level is a union, so fading shadows also merge without adding opacity.
+        function updateRefugeShadows() {
+            window.cancelAnimationFrame(refugeShadowFrame);
+            const fragment = document.createDocumentFragment();
+            const shadows = [];
+            if (!refugeStage.hidden) {
+                refugeStage.querySelectorAll('.refuge-phrase').forEach((element) => {
+                    const visual = element.querySelector('.refuge-visual');
+                    const style = getComputedStyle(element);
+                    const letters = visual.querySelectorAll('.refuge-letter');
+                    const parts = letters.length ? letters : visual.querySelectorAll('.refuge-word');
+                    const partOpacity = parts.length ? Math.max(...Array.from(parts, (part) => parseFloat(getComputedStyle(part).opacity))) : 1;
+                    const luminance = Math.round(255 * parseFloat(style.opacity) * partOpacity);
+                    if (!luminance) return;
+                    const radius = parseFloat(getComputedStyle(visual).borderRadius);
+                    const box = element.getBoundingClientRect();
+                    const bounds = { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height };
+                    const clip = style.clipPath.match(/^inset\(([^)]+)\)$/);
+                    if (clip) {
+                        const values = clip[1].split(/\s+/);
+                        const insets = [values[0], values[1] || values[0], values[2] || values[0], values[3] || values[1] || values[0]]
+                            .map((value, i) => parseFloat(value) * (value.endsWith('%') ? (i % 2 ? bounds.width : bounds.height) / 100 : 1));
+                        bounds.top += insets[0];
+                        bounds.right -= insets[1];
+                        bounds.bottom -= insets[2];
+                        bounds.left += insets[3];
+                    }
+                    const rects = Array.from(visual.getClientRects(), (rect) => ({
+                        left: Math.max(rect.left, bounds.left),
+                        right: Math.min(rect.right, bounds.right),
+                        top: Math.max(rect.top, bounds.top),
+                        bottom: Math.min(rect.bottom, bounds.bottom)
+                    })).filter((rect) => rect.right > rect.left && rect.bottom > rect.top);
+                    if (rects.length) shadows.push({ rects, radius, luminance, filter: style.filter });
+                });
+                [...new Set(shadows.map((shadow) => shadow.luminance))].sort((a, b) => a - b).forEach((luminance) => {
+                    const contributors = shadows.filter((shadow) => shadow.luminance >= luminance);
+                    const shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    shape.setAttribute('d', refugeShadowOutline(contributors.flatMap((shadow) => shadow.rects), Math.min(...contributors.map((shadow) => shadow.radius))));
+                    shape.setAttribute('fill', `rgb(${luminance}, ${luminance}, ${luminance})`);
+                    shape.setAttribute('fill-rule', 'evenodd');
+                    shape.style.mixBlendMode = 'lighten';
+                    if (contributors.every((shadow) => shadow.filter === contributors[0].filter)) {
+                        shape.style.filter = contributors[0].filter;
+                    }
+                    fragment.append(shape);
+                });
+            }
+            refugeShadowShapes.replaceChildren(fragment);
+            const visible = refugeShadowShapes.childElementCount > 0;
+            refugeShadows.style.display = visible ? 'block' : 'none';
+            refugeShadowFrame = !refugeStage.hidden && refugeStage.childElementCount && !reducedMotion.matches
+                ? window.requestAnimationFrame(updateRefugeShadows) : null;
+        }
+
+        function shuffleRefuge() {
+            refugeOrder = [...refugePhrases];
+            for (let index = refugeOrder.length - 1; index > 0; index--) {
+                const other = Math.floor(Math.random() * (index + 1));
+                [refugeOrder[index], refugeOrder[other]] = [refugeOrder[other], refugeOrder[index]];
+            }
+            refugeCursor = 0;
+        }
+
+        // Takes the next phrases of the shuffled loop, never showing the same phrase twice in a row or at once.
+        function takeRefugePhrases() {
+            const group = [];
+            let limit = 3;
+            while (group.length < limit) {
+                if (refugeCursor >= refugeOrder.length) shuffleRefuge();
+                const avoid = [...group, ...refugeLastGroup];
+                if (avoid.includes(refugeOrder[refugeCursor])) {
+                    const swap = refugeOrder.findIndex((phrase, index) => index > refugeCursor && !avoid.includes(phrase));
+                    if (swap !== -1) [refugeOrder[refugeCursor], refugeOrder[swap]] = [refugeOrder[swap], refugeOrder[refugeCursor]];
+                }
+                if (!group.length) {
+                    const short = refugeOrder[refugeCursor].text.trim().split(/\s+/).length <= 5;
+                    const chance = Math.random();
+                    limit = chance < (short ? 0.15 : 0.65) ? 1 : chance < (short ? 0.5 : 0.9) ? 2 : 3;
+                }
+                const length = Array.from(refugeOrder[refugeCursor].text).length;
+                const maxGroupSize = length > 40 ? 1 : length === 40 ? 2 : 3;
+                if (group.length >= maxGroupSize) break;
+                const phrase = refugeOrder[refugeCursor++];
+                group.push(phrase);
+                limit = Math.min(limit, maxGroupSize);
+            }
+            refugeLastGroup = group;
+            return group;
+        }
+
+        function refugeObstacles() {
+            const pad = 6;
+            const rects = blockTexts
+                .filter((text) => text.dataset.textBlock === 'refuge' && text.getClientRects().length)
+                .flatMap((text) => Array.from(text.getClientRects()));
+            const menu = document.getElementById('menu-container');
+            if (getComputedStyle(menu).visibility === 'visible') rects.push(menu.getBoundingClientRect());
+            return rects.map((rect) => ({ left: rect.left - pad, top: rect.top - pad, right: rect.right + pad, bottom: rect.bottom + pad }));
+        }
+
+        // Wrapped lines are centred, so the union of their boxes is as wide as the longest line.
+        function shrinkWrapRefugePhrase(element) {
+            element.style.width = '';
+            const range = document.createRange();
+            range.selectNodeContents(element.querySelector('.refuge-visual'));
+            const rects = Array.from(range.getClientRects()).filter((rect) => rect.width);
+            const lineWidth = Math.max(...rects.map((rect) => rect.right)) - Math.min(...rects.map((rect) => rect.left));
+            const style = getComputedStyle(element);
+            const visualStyle = getComputedStyle(element.querySelector('.refuge-visual'));
+            element.style.width = Math.ceil(lineWidth + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
+                + parseFloat(visualStyle.paddingLeft) + parseFloat(visualStyle.paddingRight) + 1) + 'px';
+        }
+
+        function placeRefugePhrase(element, hard, soft, band = { top: 0, bottom: window.innerHeight }) {
+            const margin = 8;
+            const gap = 10;
+            const overlaps = (box, others) => others.some((other) => box.left < other.right + gap && box.right + gap > other.left && box.top < other.bottom + gap && box.bottom + gap > other.top);
+            for (let shrink = 0; shrink < 5; shrink++) {
+                shrinkWrapRefugePhrase(element);
+                const width = element.offsetWidth;
+                const height = element.offsetHeight;
+                const freeWidth = window.innerWidth - 2 * margin - width;
+                const freeHeight = band.bottom - band.top - 2 * margin - height;
+                if (freeWidth >= 0 && freeHeight >= 0) {
+                    for (const others of [hard.concat(soft), hard]) {
+                        for (let attempt = 0; attempt < 80; attempt++) {
+                            const x = margin + Math.random() * freeWidth;
+                            const y = band.top + margin + Math.random() * freeHeight;
+                            const box = { left: x, top: y, right: x + width, bottom: y + height };
+                            if (overlaps(box, others)) continue;
+                            element.style.left = x + 'px';
+                            element.style.top = y + 'px';
+                            return box;
+                        }
+                    }
+                }
+                const scale = element.classList.contains('refuge-fixed-lines')
+                    ? Math.min(0.85, (window.innerWidth - 2 * margin) / width * 0.98, (band.bottom - band.top - 2 * margin) / height * 0.98)
+                    : 0.85;
+                element.style.fontSize = (parseFloat(element.style.fontSize) * scale) + 'px';
+            }
+            return null;
+        }
+
+        const randomBetween = (min, max) => min + Math.random() * (max - min);
+        const randomSign = () => (Math.random() < 0.5 ? -1 : 1);
+
+        // Splits the visible text into animatable words or letters, keeping words unbreakable.
+        function splitRefugePhrase(element, mode) {
+            const target = element.querySelector('.refuge-visual em') || element.querySelector('.refuge-visual');
+            const words = target.textContent.split(/(\s+)/);
+            const parts = [];
+            target.textContent = '';
+            words.forEach((word) => {
+                if (!word) return;
+                if (/^\s+$/.test(word)) {
+                    target.append(word);
+                    return;
+                }
+                const wordElement = document.createElement('span');
+                wordElement.className = 'refuge-word';
+                if (mode === 'words') {
+                    wordElement.textContent = word;
+                    parts.push(wordElement);
+                } else {
+                    Array.from(word).forEach((character) => {
+                        const letter = document.createElement('span');
+                        letter.className = 'refuge-letter';
+                        letter.textContent = character;
+                        wordElement.append(letter);
+                        parts.push(letter);
+                    });
+                }
+                target.append(wordElement);
+            });
+            return parts;
+        }
+
+        // Each transition prepares its random details once, so the exit replays the entry in reverse.
+        const wholeTransition = (element, frames, easing = 'ease-out') => (duration, reverse) => {
+            element.animate(frames, { duration, easing, fill: 'both', direction: reverse ? 'reverse' : 'normal' });
+        };
+        const staggeredTransition = (element, parts, framesFor, order) => (duration, reverse) => {
+            const options = { fill: 'both', direction: reverse ? 'reverse' : 'normal' };
+            const count = parts.length;
+            const each = duration * 0.5;
+            const step = count > 1 ? (duration - each) / (count - 1) : 0;
+            parts.forEach((part, index) => {
+                const position = reverse ? count - 1 - order[index] : order[index];
+                part.animate(framesFor(index), { ...options, duration: each, delay: position * step, easing: 'ease-out' });
+            });
+        };
+        const sequenceOrder = (count) => {
+            const kind = randomItem(['start', 'end', 'centre']);
+            return Array.from({ length: count }, (_, index) => {
+                if (kind === 'start') return index;
+                if (kind === 'end') return count - 1 - index;
+                return Math.round(Math.abs(index - (count - 1) / 2) * 2);
+            });
+        };
+        const refugeTransitions = [
+            { range: [0.4, 0.9], prepare: (element) => wholeTransition(element, [{ opacity: 0 }, { opacity: 1 }], 'ease-in-out') },
+            {
+                range: [0.6, 1.1],
+                prepare: (element) => {
+                    const hidden = randomItem(['inset(0 100% 0 0)', 'inset(0 0 0 100%)', 'inset(100% 0 0 0)', 'inset(0 0 100% 0)']);
+                    return wholeTransition(element, [{ clipPath: hidden }, { clipPath: 'inset(0 0 0 0)' }], 'ease-in-out');
+                }
+            },
+            { range: [0.4, 0.9], prepare: (element) => wholeTransition(element, [{ opacity: 0, transform: 'scale(0.15)' }, { opacity: 1, transform: 'scale(1)' }]) },
+            { range: [0.4, 0.9], prepare: (element) => wholeTransition(element, [{ opacity: 0, transform: 'scale(1.8)' }, { opacity: 1, transform: 'scale(1)' }]) },
+            { range: [0.5, 1.0], prepare: (element) => wholeTransition(element, [{ opacity: 0, filter: 'blur(14px)' }, { opacity: 1, filter: 'blur(0)' }]) },
+            {
+                range: [0.4, 0.9],
+                prepare: (element) => {
+                    const offset = Math.random() < 0.5 ? `translate(${randomSign() * 1.2}em, 0)` : `translate(0, ${randomSign() * 1.2}em)`;
+                    return wholeTransition(element, [{ opacity: 0, transform: offset }, { opacity: 1, transform: 'translate(0, 0)' }]);
+                }
+            },
+            {
+                range: [0.5, 1.0],
+                prepare: (element) => {
+                    const axis = randomItem(['X', 'Y']);
+                    return wholeTransition(element, [{ opacity: 0, transform: `perspective(500px) rotate${axis}(${randomSign() * 90}deg)` }, { opacity: 1, transform: `perspective(500px) rotate${axis}(0deg)` }]);
+                }
+            },
+            {
+                range: [0.8, 1.3],
+                prepare: (element) => {
+                    const parts = splitRefugePhrase(element, 'letters');
+                    const lift = randomSign() * 0.6;
+                    return staggeredTransition(element, parts, () => [{ opacity: 0, transform: `translateY(${lift}em)` }, { opacity: 1, transform: 'translateY(0)' }], sequenceOrder(parts.length));
+                }
+            },
+            {
+                range: [0.8, 1.3],
+                prepare: (element) => {
+                    const parts = splitRefugePhrase(element, 'letters');
+                    return staggeredTransition(element, parts, () => [{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1)' }], sequenceOrder(parts.length));
+                }
+            },
+            {
+                range: [0.9, 1.3],
+                prepare: (element) => {
+                    const parts = splitRefugePhrase(element, 'letters');
+                    const scatter = parts.map(() => `translate(${randomBetween(-2, 2)}em, ${randomBetween(-2, 2)}em) rotate(${randomBetween(-180, 180)}deg) scale(0.3)`);
+                    const order = parts.map((_, index) => index).sort(() => Math.random() - 0.5);
+                    return staggeredTransition(element, parts, (index) => [{ opacity: 0, transform: scatter[index] }, { opacity: 1, transform: 'none' }], order);
+                }
+            },
+            {
+                range: [0.7, 1.2],
+                prepare: (element) => {
+                    const parts = splitRefugePhrase(element, 'words');
+                    const offsets = parts.map(() => (Math.random() < 0.5 ? `translate(${randomSign()}em, 0)` : `translate(0, ${randomSign()}em)`));
+                    return staggeredTransition(element, parts, (index) => [{ opacity: 0, transform: offsets[index] }, { opacity: 1, transform: 'translate(0, 0)' }], sequenceOrder(parts.length));
+                }
+            }
+        ];
+
+        function refugeExposureLifetime(phrase, groupSize) {
+            const length = Array.from(phrase.text).length;
+            return refugeLifetime + (phrase.lifetimeBonus || 0) + (groupSize === 3 ? refugeTrioBonus : 0)
+                + (length >= 20 ? 0.3 : 0)
+                + (length > 40 ? 0.6 : 0)
+                + (length > 60 ? 0.2 : 0)
+                + (length > 100 ? 0.8 : 0)
+                + (length > 150 ? 0.6 : 0)
+                + (length > 200 ? 0.6 : 0);
+        }
+
+        function runRefugeLifecycle(element, transition, play, lifetime) {
+            const enter = randomBetween(...transition.range);
+            const exit = randomBetween(...transition.range);
+            const hold = lifetime - enter - exit;
+            play(enter * 1000, false);
+            window.setTimeout(() => {
+                if (!element.isConnected) return;
+                play(exit * 1000, true);
+                window.setTimeout(() => element.remove(), exit * 1000 + 50);
+            }, (enter + hold) * 1000);
+        }
+
+        function scheduleRefuge() {
+            window.clearTimeout(refugeTimer);
+            if (!reducedMotion.matches) refugeTimer = window.setTimeout(showRefugeExposure, randomBetween(refugeGapMin, refugeGapMax) * 1000);
+        }
+
+        async function showRefugeExposure() {
+            const run = ++refugeRun;
+            window.clearTimeout(refugeTimer);
+            const group = takeRefugePhrases();
+            const baseSize = Math.min(window.innerWidth * 0.075, window.innerHeight * 0.065, 58);
+            const items = group.flatMap((phrase) => {
+                const item = {
+                    phrase,
+                    text: phrase.text,
+                    font: randomItem(refugeFonts),
+                    size: Math.max(16, baseSize * (0.7 + Math.random() * 0.5)),
+                    color: `hsl(${Math.floor(Math.random() * 360)} ${70 + Math.floor(Math.random() * 25)}% ${66 + Math.floor(Math.random() * 12)}%)`,
+                    transition: reducedMotion.matches ? null : randomItem(refugeTransitions)
+                };
+                if (!phrase.splitAfterLine || Math.random() >= 0.5) return [item];
+                const lines = phrase.text.split('\n');
+                return [
+                    { ...item, text: lines.slice(0, phrase.splitAfterLine).join('\n'), size: item.size * 1.3, band: 'above' },
+                    { ...item, text: lines.slice(phrase.splitAfterLine).join('\n'), size: item.size * 1.3, band: 'below' }
+                ];
+            });
+            const fontLoads = items.map((item) => document.fonts.load(`${item.phrase.italic ? 'italic ' : ''}${item.font.weight} ${item.size}px ${item.font.family}`, item.phrase.text).catch(() => {}));
+            await Promise.race([Promise.all(fontLoads), new Promise((resolve) => window.setTimeout(resolve, 800))]);
+            if (run !== refugeRun || refugeStage.hidden) return;
+
+            // Texts still on screen are avoided when possible, but may be overlapped as they leave.
+            const soft = Array.from(refugeStage.children).map((element) => element.getBoundingClientRect());
+            const hard = refugeObstacles();
+            const bands = {
+                above: { top: 0, bottom: Math.min(...hard.map((box) => box.top)) - 10 },
+                below: { top: Math.max(...hard.map((box) => box.bottom)) + 10, bottom: window.innerHeight }
+            };
+            items.forEach((item) => {
+                const element = document.createElement('span');
+                element.className = 'refuge-phrase';
+                element.classList.toggle('refuge-fixed-lines', !!item.phrase.fixedLines);
+                const visual = document.createElement('span');
+                visual.className = 'refuge-visual';
+                visual.setAttribute('aria-hidden', 'true');
+                if (item.phrase.italic) {
+                    const emphasis = document.createElement('em');
+                    emphasis.textContent = item.text;
+                    visual.append(emphasis);
+                } else {
+                    visual.textContent = item.text;
+                }
+                const spoken = document.createElement('span');
+                spoken.className = 'refuge-sr';
+                spoken.textContent = item.text;
+                element.append(visual, spoken);
+                if (item.phrase.lang) element.lang = item.phrase.lang;
+                element.style.fontFamily = item.font.family;
+                element.style.fontWeight = item.font.weight;
+                element.style.fontSize = item.size + 'px';
+                element.style.color = item.color;
+                const transition = item.transition;
+                const play = transition && transition.prepare(element);
+                refugeStage.append(element);
+                const box = placeRefugePhrase(element, hard, soft, item.band ? bands[item.band] : undefined);
+                if (!box) {
+                    element.remove();
+                    return;
+                }
+                hard.push(box);
+                if (play) runRefugeLifecycle(element, transition, play, refugeExposureLifetime(item.phrase, group.length));
+            });
+            updateRefugeShadows();
+            scheduleRefuge();
+        }
+
+        function stopRefuge() {
+            window.clearTimeout(refugeTimer);
+            window.clearTimeout(refugeResizeTimer);
+            window.cancelAnimationFrame(refugeShadowFrame);
+            refugeShadowFrame = null;
+            refugeShadowShapes.replaceChildren();
+            refugeShadows.style.display = 'none';
+            refugeTimer = null;
+            refugeRun++;
+            refugeLastGroup = [];
+            refugeStage.replaceChildren();
+        }
+
+        function closeBlock() {
+            window.clearTimeout(cycleTimer);
+            cycleTimer = null;
+            clearBlockHighlights();
+            setArtPlaying(false);
+            if (artInvitationAnimation) {
+                artInvitationAnimation.onfinish = null;
+                artInvitationAnimation.cancel();
+                artInvitationAnimation = null;
+            }
+            artInvitation.hidden = true;
+            blockTexts.forEach((text) => text.classList.remove('text-block-hidden'));
+            blockButtons.forEach((button) => {
+                button.classList.remove('text-block-hidden');
+                if (button.hasAttribute('aria-expanded')) button.setAttribute('aria-expanded', 'false');
+            });
+            stopRefuge();
+            refugeStage.hidden = true;
+            homeDetail.hidden = true;
+            forumDetail.hidden = true;
+            forumTranslation.hidden = true;
+            forumFrame.hidden = true;
+            forumOuroboros.hidden = true;
+            artStage.hidden = true;
+            spaceStage.hidden = true;
+            document.body.classList.remove('block-active', 'art-active', 'home-active');
+            activeBlock = null;
+            layoutBlocks();
+        }
+
+        blockButtons.forEach((button) => {
+            button.addEventListener('pointerenter', (event) => {
+                if (hoverPointer.matches && event.pointerType !== 'touch') {
+                    setBlockHighlight(button.dataset.block, true);
+                }
+            });
+            button.addEventListener('pointerleave', (event) => {
+                if (hoverPointer.matches && event.pointerType !== 'touch') {
+                    setBlockHighlight(button.dataset.block, false);
+                }
+            });
+            button.addEventListener('pointerdown', (event) => {
+                if (event.pointerType === 'touch' || !hoverPointer.matches) {
+                    flashBlockHighlight(button.dataset.block);
+                }
+            });
+            button.addEventListener('click', () => {
+                activeBlock = button;
+                document.body.classList.add('block-active');
+                blockTexts.forEach((text) => text.classList.toggle('text-block-hidden', text.dataset.textBlock !== button.dataset.block));
+                blockButtons.forEach((other) => other.classList.toggle('text-block-hidden', other !== button));
+                button.setAttribute('aria-expanded', 'true');
+                if (button.dataset.block === 'home') {
+                    homeDetail.hidden = false;
+                    document.body.classList.add('home-active');
+                } else if (button.dataset.block === 'forum') {
+                    forumDetail.hidden = false;
+                    forumTranslation.hidden = false;
+                    forumFrame.hidden = false;
+                    if (!forumOuroborosImage.getAttribute('src')) forumOuroborosImage.src = forumOuroborosImage.dataset.src;
+                    forumOuroboros.hidden = false;
+                    cycleStart = performance.now();
+                    phraseIndex = -1;
+                    pictureIndex = -1;
+                    updateForumCycle();
+                    document.fonts.ready.then(layoutBlocks);
+                } else if (button.dataset.block === 'art') {
+                    document.body.classList.add('art-active');
+                    artStage.hidden = false;
+                    artError.hidden = true;
+                    shuffleArt();
+                    showArt(0);
+                    setArtPlaying(!reducedMotion.matches);
+                    artInvitation.hidden = false;
+                    artInvitationAnimation = artInvitation.animate([
+                        { opacity: 1, offset: 0 },
+                        { opacity: 1, offset: 0.75 },
+                        { opacity: 0, offset: 1 }
+                    ], { duration: 12000, fill: 'forwards' });
+                    artInvitationAnimation.onfinish = () => {
+                        artInvitation.hidden = true;
+                    };
+                } else if (button.dataset.block === 'refuge') {
+                    refugeStage.hidden = false;
+                    shuffleRefuge();
+                    refugeLastGroup = [];
+                    layoutBlocks();
+                    showRefugeExposure();
+                } else if (button.dataset.block === 'space') {
+                    if (!spacePoster.getAttribute('src')) spacePoster.src = spacePoster.dataset.src;
+                    spaceStage.hidden = false;
+                    spaceScroll.scrollTop = 0;
+                    document.fonts.load('1em "Kaushan Script"').then(() => {
+                        if (activeBlock === button) layoutBlocks();
+                    });
+                }
+                layoutBlocks();
+            });
+        });
+
+        document.addEventListener('click', (event) => {
+            if (activeBlock) {
+                // Jan's letter lives inside «Morada de locos»: opening or reading it keeps the block open.
+                if (letterButton.contains(event.target) || letterDialog.contains(event.target)) return;
+                if (activeBlock.dataset.block === 'art' && (artImageToggle.contains(event.target) || event.target.closest('#art-invitation a'))) return;
+                event.stopPropagation();
+                if (activeBlock.dataset.block === 'space' && event.target.closest('#space-stage a')) {
+                    // Let the link open, then return to the blocks.
+                    window.setTimeout(closeBlock);
+                    return;
+                }
+                // Tapping the scrolling text keeps it open so it can be read.
+                if (activeBlock.dataset.block === 'space' && spaceScroll.contains(event.target) && spaceScroll.scrollHeight > spaceScroll.clientHeight + 1) return;
+                event.preventDefault();
+                closeBlock();
+            }
+        }, true);
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && activeBlock && !letterDialog.open) {
+                const button = activeBlock;
+                closeBlock();
+                button.focus();
+            }
+        });
+        artImageToggle.addEventListener('click', () => {
+            if (!artError.hidden) showArt(artIndex);
+            artError.hidden = true;
+            setArtPlaying(!artPlaying);
+        });
+        artImage.addEventListener('error', () => {
+            if (artStage.hidden) return;
+            setArtPlaying(false);
+            artError.textContent = 'No se pudo cargar la imagen: ' + artOrder[artIndex];
+            artError.hidden = false;
+        });
+        artImage.addEventListener('load', fitArtImage);
+        window.addEventListener('resize', fitArtImage);
+        reducedMotion.addEventListener('change', () => {
+            if (!activeBlock) return;
+            if (activeBlock.dataset.block === 'refuge') scheduleRefuge();
+            if (activeBlock.dataset.block === 'art' && reducedMotion.matches) {
+                setArtPlaying(false);
+            } else if (activeBlock.dataset.block === 'forum') {
+                window.clearTimeout(cycleTimer);
+                cycleStart = performance.now();
+                updateForumCycle();
+            }
+        });
+        forumImage.addEventListener('load', () => {
+            if (activeBlock && activeBlock.dataset.block === 'forum') layoutBlocks();
+        });
+
+        layoutBlocks();
+        window.addEventListener('resize', layoutBlocks);
+        window.addEventListener('resize', () => {
+            if (!activeBlock || activeBlock.dataset.block !== 'refuge') return;
+            window.clearTimeout(refugeResizeTimer);
+            refugeResizeTimer = window.setTimeout(() => {
+                refugeStage.replaceChildren();
+                showRefugeExposure();
+            }, 200);
+        });
+        document.fonts.ready.then(layoutBlocks);
+
+        const menuBtn = document.getElementById('menu-btn');
+        const menuContainer = document.getElementById('menu-container');
+
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = menuContainer.classList.toggle('is-open');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            menuBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+            menuBtn.dataset.help = isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación';
+        });
+
+        window.addEventListener('click', () => {
+            menuContainer.classList.remove('is-open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.setAttribute('aria-label', 'Abrir menú de navegación');
+            menuBtn.dataset.help = 'Abrir menú de navegación';
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && menuContainer.classList.contains('is-open')) {
+                menuContainer.classList.remove('is-open');
+                menuBtn.setAttribute('aria-expanded', 'false');
+                menuBtn.setAttribute('aria-label', 'Abrir menú de navegación');
+                menuBtn.dataset.help = 'Abrir menú de navegación';
+                menuBtn.focus();
+            }
+        });
+    </script>
+    <script src="musica.test.js"></script>
+</body>
+</html>

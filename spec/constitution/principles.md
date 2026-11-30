@@ -30,3 +30,8 @@ Estos principios orientan los cambios de la web y sus versiones de prueba.
 - Usar rutas relativas para los recursos locales de la web.
 - Evitar cambios ajenos al objetivo de cada prueba.
 - Verificar las referencias a imágenes y el resultado esperado antes de dar una prueba por terminada.
+
+## Contadores de visitas y roles
+
+- Mantener el conteo de visitas existente de GoatCounter; no añadir registro de visitantes con identificadores del navegador ni pedir consentimiento para ese registro.
+- Contar los roles desde los miembros devueltos por Discord. Cada ID de miembro cuenta una sola vez; `@everyone` corresponde a Huésped y los roles GeoSoberano, Artífice y Morador tienen prioridad sobre esa categoría.

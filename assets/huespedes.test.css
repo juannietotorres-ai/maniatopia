@@ -1,0 +1,40 @@
+.huesped-dialog {
+    box-sizing: border-box;
+    width: min(32rem, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 12px;
+    background: #111;
+    color: #fff;
+    font: 400 16px/1.5 'Special Elite', monospace;
+    overflow: auto;
+}
+
+.huesped-dialog::backdrop { background: rgba(0, 0, 0, .7); }
+.huesped-dialog p { margin: 0 0 1rem; }
+.huesped-details { margin-bottom: 1rem; }
+.huesped-details summary { cursor: pointer; margin-bottom: .75rem; }
+.huesped-details summary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.huesped-dialog button, .huesped-privacy-button {
+    padding: .5rem .85rem;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    background: #222;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+.huesped-dialog button:focus-visible, .huesped-privacy-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+.huesped-dialog .huesped-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.huesped-dialog .huesped-status { color: #ffcd8b; }
+.huesped-privacy-button {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 20;
+    font-size: 13px;
+}
