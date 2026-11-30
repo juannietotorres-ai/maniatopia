@@ -1011,6 +1011,7 @@
         const spaceScroll = spaceStage.querySelector('.space-scroll');
         const spaceContact = spaceStage.querySelector('.space-contact');
         const spaceContactText = spaceStage.querySelector('.space-contact-text');
+        const mobileSpaceTextSizeIncrease = 2 * 96 / 72;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
         const phrases = [
@@ -1283,9 +1284,10 @@
         // Mobile: place the contact beside the poster and give the text block the full upper area.
         function layoutMobileTexts(area, viewportWidth) {
             const size = Math.min(22, Math.max(16, viewportWidth * 0.052));
+            const mobileSize = size + mobileSpaceTextSizeIncrease;
             [spaceLeft, spaceRight].forEach((element) => {
                 ['left', 'top', 'width', 'height', 'overflowY', 'pointerEvents', 'clipPath'].forEach((property) => { element.style[property] = ''; });
-                element.style.fontSize = size + 'px';
+                element.style.fontSize = mobileSize + 'px';
             });
             spacePanel.style.left = area.x + 'px';
             spacePanel.style.width = area.w + 'px';

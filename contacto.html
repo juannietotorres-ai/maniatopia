@@ -100,6 +100,8 @@
             display: none;
         }
 
+        .mobile-contact-break { display: none; }
+
         .credits-link {
             position: fixed;
             top: calc(20px + env(safe-area-inset-top, 0px));
@@ -322,9 +324,8 @@
 
         /* --- MÓVIL --- */
         @media (max-width: 768px) {
-            #menu-container { bottom: 15px; left: 8px; width: 175px; height: 175px; }
-            #menu-btn { width: 175px; height: 175px; }
-            #menu-container:not(.is-open) #menu-btn { width: 131.25px; height: 131.25px; }
+            #menu-container { bottom: 15px; left: 8px; width: 183.75px; height: 183.75px; }
+            #menu-btn { width: 183.75px; height: 183.75px; }
             #menu-dropdown { width: min(88vw, 480px); height: min(76vh, 620px); min-height: 260px; }
             #menu-container.is-open #menu-btn { transform: translate(115px, -105px) scale(2.5) rotate(7deg) rotateY(-35deg); }
             #menu-dropdown .nav-home { left: 28px; }
@@ -335,8 +336,20 @@
             .content { left: 50%; max-width: 92vw; }
             .contact-email { font-size: clamp(1rem, 5vw, 1.5rem); letter-spacing: 1px; word-break: normal; }
             .contact-email-break { display: block; }
-            .contact-message { right: 16px; bottom: 160px; max-width: calc(100% - 32px); font-size: min(1.5rem, calc(4.7vw - 1.6px)); }
+            .contact-message {
+                left: calc(8px + 183.75px + 12px);
+                right: 16px;
+                bottom: 15px;
+                max-width: none;
+                font-size: min(1.5rem, calc(4.7vw - 1.6px));
+                text-align: left;
+            }
+            .mobile-contact-break { display: block; }
             body { background-size: auto 90%; background-position: 30% center; background-color: #03030a; }
+        }
+
+        @media (max-width: 360px) {
+            .contact-message { font-size: clamp(0.65rem, 3.8vw, 0.9rem); line-height: 1.1; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -359,7 +372,7 @@
         </a>
     </div>
 
-    <p class="contact-message">Si quieres más información,<br>quieres colaborar con el proyecto,<br>o necesitas ayuda con tus proyectos,<br>no dudes en contactarnos.</p>
+    <p class="contact-message">Si quieres<br class="mobile-contact-break"> más información,<br>quieres colaborar<br class="mobile-contact-break"> con el proyecto,<br>o necesitas ayuda<br class="mobile-contact-break"> con tus proyectos,<br>no dudes en<br class="mobile-contact-break"> contactarnos.</p>
 
     <!-- MENÚ DESPLEGABLE CORREGIDO -->
     <div id="menu-container">
