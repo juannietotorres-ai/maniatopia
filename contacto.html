@@ -339,7 +339,7 @@
             .contact-message {
                 left: calc(8px + 183.75px + 12px);
                 right: 16px;
-                bottom: 15px;
+                bottom: calc(15px + 1.25em);
                 max-width: none;
                 font-size: min(1.5rem, calc(4.7vw - 1.6px));
                 text-align: left;
@@ -349,7 +349,7 @@
         }
 
         @media (max-width: 360px) {
-            .contact-message { font-size: clamp(0.65rem, 3.8vw, 0.9rem); line-height: 1.1; }
+            .contact-message { font-size: clamp(0.65rem, 3.8vw, 0.9rem); line-height: 1.1; bottom: calc(15px + 1.1em); }
         }
 
         @media (prefers-reduced-motion: reduce) {

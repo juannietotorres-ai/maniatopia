@@ -304,6 +304,11 @@
         .space-text p,
         .space-text ul { margin: 0 0 0.45em; }
         .space-text > :last-child { margin-bottom: 0; }
+        @media (min-width: 769px) {
+            .space-text { line-height: 1.2; }
+            .space-text p,
+            .space-text ul { margin-bottom: 0.35em; }
+        }
         .space-text ul { list-style: none; }
         .space-text ul:empty { display: none; }
         .space-text li { padding-left: 0.6em; text-indent: -0.6em; }
@@ -733,9 +738,8 @@
         @media (max-width: 768px) {
             .content { top: 50%; bottom: auto; left: 50%; width: calc(100% - 24px); max-width: 1200px; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
             .about-link { width: clamp(70.4px, 8vw, 88px); }
-            #menu-container { bottom: 15px; left: 8px; width: 175px; height: 175px; }
-            #menu-btn { width: 175px; height: 175px; }
-            #menu-container:not(.is-open) #menu-btn { width: 131.25px; height: 131.25px; }
+            #menu-container { bottom: 15px; left: 8px; width: 183.75px; height: 183.75px; }
+            #menu-btn { width: 183.75px; height: 183.75px; }
             #menu-dropdown { width: min(88vw, 480px); height: min(76vh, 620px); min-height: 260px; }
             #menu-container.is-open #menu-btn { transform: translate(115px, -105px) scale(2.5) rotate(7deg) rotateY(-35deg); }
             #menu-dropdown .nav-home { left: 28px; }
@@ -1012,6 +1016,7 @@
         const spaceContact = spaceStage.querySelector('.space-contact');
         const spaceContactText = spaceStage.querySelector('.space-contact-text');
         const mobileSpaceTextSizeIncrease = 2 * 96 / 72;
+        const spaceTextScale = 1.1;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
         const phrases = [
@@ -1144,7 +1149,7 @@
             highlightTimers.set(block, window.setTimeout(() => {
                 setBlockHighlight(block, false);
                 highlightTimers.delete(block);
-            }, 1000));
+            }, 500));
         }
 
         function clearBlockHighlights() {
@@ -1284,7 +1289,7 @@
         // Mobile: place the contact beside the poster and give the text block the full upper area.
         function layoutMobileTexts(area, viewportWidth) {
             const size = Math.min(22, Math.max(16, viewportWidth * 0.052));
-            const mobileSize = size + mobileSpaceTextSizeIncrease;
+            const mobileSize = (size + mobileSpaceTextSizeIncrease) * spaceTextScale;
             [spaceLeft, spaceRight].forEach((element) => {
                 ['left', 'top', 'width', 'height', 'overflowY', 'pointerEvents', 'clipPath'].forEach((property) => { element.style[property] = ''; });
                 element.style.fontSize = mobileSize + 'px';
@@ -1294,7 +1299,7 @@
             spaceScroll.style.height = 'auto';
             spaceScroll.style.height = Math.min(spaceScroll.scrollHeight, Math.max(0, area.h)) + 'px';
             spacePanel.style.top = area.y + 'px';
-            return size;
+            return size * spaceTextScale;
         }
 
         function layoutMobileContact(area, ratio, textSize, gap) {
@@ -1457,7 +1462,7 @@
                 element.style.height = 'auto';
                 element.style.clipPath = '';
                 const fits = (size) => {
-                    element.style.fontSize = size + 'px';
+                    element.style.fontSize = (size * spaceTextScale) + 'px';
                     shapeColumn(element, box, box.y);
                     return contentHeight(element) <= box.h && element.scrollWidth <= element.clientWidth + 1;
                 };
@@ -1469,7 +1474,7 @@
                     if (fits(middle)) low = middle;
                     else high = middle;
                 }
-                return low;
+                return low * spaceTextScale;
             };
 
             const placeColumn = (element, box, size) => {
@@ -1491,7 +1496,7 @@
                 clipColumn(element, box, result.steps);
             };
 
-            const readableSize = 16;
+            const readableSize = 16 * spaceTextScale;
             let best = null;
             for (const scale of [1, 0.9, 0.8, 0.7, 0.6, 0.5]) {
                 const layout = layoutFor(scale);
