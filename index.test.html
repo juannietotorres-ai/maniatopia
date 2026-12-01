@@ -503,9 +503,26 @@
             const isVisitorCounter = function (target) {
                 return target && target.classList.contains('maniatopia-counter-container');
             };
+            const applyRoleCounts = function (result) {
+                counts.querySelectorAll('[data-role-count]').forEach(function (count) {
+                    const roleName = count.dataset.roleCount;
+                    count.textContent = String(result.counts[roleName]);
+                    const roleColor = result.colors[roleName];
+                    if (roleColor) {
+                        count.parentElement.querySelector('.role-count-dot').style.setProperty('--role-color', roleColor);
+                    }
+                });
+                status.textContent = '';
+                if (isVisitorCounter(activeTarget)) positionTooltip(activeTarget);
+            };
             const loadMembers = function () {
                 if (membersRequested) return;
                 membersRequested = true;
+
+                if (window.ManiatopiaDiscordRoleCounts) {
+                    applyRoleCounts(window.ManiatopiaDiscordRoleCounts);
+                    return;
+                }
 
                 status.textContent = 'Cargando roles de Discord...';
                 fetch('https://maniatopia-miembros.maniatopiamail.workers.dev/api/miembros')
@@ -515,16 +532,8 @@
                     })
                     .then(function (members) {
                         const result = countDiscordRoles(members);
-                        counts.querySelectorAll('[data-role-count]').forEach(function (count) {
-                            const roleName = count.dataset.roleCount;
-                            count.textContent = String(result.counts[roleName]);
-                            const roleColor = result.colors[roleName];
-                            if (roleColor) {
-                                count.parentElement.querySelector('.role-count-dot').style.setProperty('--role-color', roleColor);
-                            }
-                        });
-                        status.textContent = '';
-                        if (isVisitorCounter(activeTarget)) positionTooltip(activeTarget);
+                        window.ManiatopiaDiscordRoleCounts = result;
+                        applyRoleCounts(result);
                     })
                     .catch(function (error) {
                         console.error('Error al obtener los roles de Discord:', error);

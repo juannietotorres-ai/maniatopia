@@ -190,7 +190,15 @@
 
         const scripts = [];
         doc.body.querySelectorAll('script').forEach((s) => {
-            if (!s.src && !/musica\.js/.test(s.getAttribute('src') || '')) scripts.push(s.textContent);
+            if (s.type === 'module') {
+                if (s.hasAttribute('src')) {
+                    scripts.push({ moduleUrl: s.src });
+                } else {
+                    scripts.push({ code: s.textContent, module: true });
+                }
+            } else if (!s.hasAttribute('src')) {
+                scripts.push({ code: s.textContent });
+            }
             s.remove();
         });
         Array.from(document.body.children).forEach((el) => {
@@ -207,8 +215,22 @@
             return origAdd.call(this, type, fn, opts);
         };
         try {
-            scripts.forEach((code) => {
-                try { new Function(code)(); } catch (err) { console.error(err); }
+            scripts.forEach((script) => {
+                try {
+                    if (script.moduleUrl) {
+                        import(script.moduleUrl).catch((err) => console.error(err));
+                    } else if (script.module) {
+                        const code = script.code.replace(
+                            /(\b(?:from\s*)?['"])(\.{1,2}\/[^'"]+)(['"])/g,
+                            (match, before, specifier, after) => before + new URL(specifier, url).href + after
+                        );
+                        const blob = new Blob([code], { type: 'text/javascript' });
+                        const url = URL.createObjectURL(blob);
+                        import(url).finally(() => URL.revokeObjectURL(url)).catch((err) => console.error(err));
+                    } else {
+                        new Function(script.code)();
+                    }
+                } catch (err) { console.error(err); }
             });
         } finally {
             window.addEventListener = origAdd;
