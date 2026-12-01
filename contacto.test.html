@@ -334,14 +334,14 @@
             #menu-dropdown .nav-contact { left: 32px; font-size: clamp(1.2rem, 5vw, 1.65rem); }
             .home-icon { width: 58px; height: 58px; }
             .content { left: 50%; max-width: 92vw; }
-            .contact-email { font-size: clamp(1rem, 5vw, 1.5rem); letter-spacing: 1px; word-break: normal; }
+            .contact-email { font-size: clamp(1.125rem, calc(5vw + 2px), 1.625rem); letter-spacing: 1px; word-break: normal; }
             .contact-email-break { display: block; }
             .contact-message {
                 left: calc(8px + 183.75px + 12px);
                 right: 16px;
                 bottom: calc(15px + 1.25em);
                 max-width: none;
-                font-size: min(1.5rem, calc(4.7vw - 1.6px));
+                font-size: min(1.625rem, calc(4.7vw - 1.6px + 2px));
                 text-align: left;
             }
             .mobile-contact-break { display: block; }
@@ -349,7 +349,7 @@
         }
 
         @media (max-width: 360px) {
-            .contact-message { font-size: clamp(0.65rem, 3.8vw, 0.9rem); line-height: 1.1; bottom: calc(15px + 1.1em); }
+            .contact-message { font-size: clamp(0.775rem, calc(3.8vw + 2px), 1.025rem); line-height: 1.1; bottom: calc(15px + 1.1em); }
         }
 
         @media (prefers-reduced-motion: reduce) {
