@@ -7,12 +7,12 @@ test('cuenta cada miembro una sola vez y asigna @everyone a Huésped', () => {
         { id: 'guest', roles: [{ nombre: '@everyone' }] },
         { id: 'resident', roles: [{ nombre: '@everyone' }, { nombre: 'Morador' }] },
         { id: 'artist', roles: [{ nombre: 'Morador' }, { nombre: 'Artífice' }] },
-        { id: 'sovereign', roles: [{ nombre: 'Morador' }, { nombre: 'GeoSoberano' }] }
+        { id: 'sovereign', roles: [{ nombre: 'Morador' }, { nombre: 'Geosoberano' }] }
     ]);
 
     assert.deepEqual(result.counts, {
         Huésped: 1,
-        GeoSoberano: 1,
+        Geosoberano: 1,
         Artífice: 1,
         Morador: 1
     });
@@ -21,16 +21,16 @@ test('cuenta cada miembro una sola vez y asigna @everyone a Huésped', () => {
 test('deduplica IDs repetidos y combina sus roles antes de clasificarlos', () => {
     const result = countDiscordRoles([
         { id: 'same-member', roles: [{ nombre: 'Morador' }] },
-        { id: 'same-member', roles: [{ nombre: 'GeoSoberano', color: '#123abc' }] }
+        { id: 'same-member', roles: [{ nombre: 'Geosoberano', color: '#123abc' }] }
     ]);
 
     assert.deepEqual(result.counts, {
         Huésped: 0,
-        GeoSoberano: 1,
+        Geosoberano: 1,
         Artífice: 0,
         Morador: 0
     });
-    assert.deepEqual(result.colors, { GeoSoberano: '#123abc' });
+    assert.deepEqual(result.colors, { Geosoberano: '#123abc' });
 });
 
 test('rechaza respuestas de miembros o roles con estructura no válida', () => {

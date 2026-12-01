@@ -9,7 +9,7 @@ No crear emergentes por clic o toque en móvil salvo que el usuario los solicite
 ## Excepciones autorizadas que deben conservarse
 
 - El contador de visitantes con el stickman, que abre y cierra su explicación al tocarlo.
-- Universos GeoSoberanos, que abre y cierra su descripción al tocar el título.
+- Universos Geosoberanos, que abre y cierra su descripción al tocar el título.
 - Cualquier otro panel por clic o toque expresamente solicitado por el usuario. Esta ley no elimina los paneles de contenido ni los avisos que forman parte de una acción.
 
 No aplicar una ocultación global de `role="tooltip"`, de los paneles emergentes ni de sus clases: podría eliminar estas excepciones.
@@ -27,5 +27,5 @@ No aplicar una ocultación global de `role="tooltip"`, de los paneles emergentes
 ## Validación obligatoria
 
 - En móvil, tocar los controles y simular eventos de ratón y foco: las ayudas exclusivas de PC no deben insertarse ni hacerse visibles, ni siquiera momentáneamente.
-- Comprobar que siguen funcionando el primer toque, segundo toque y cierre fuera del contador y GeoSoberanos.
+- Comprobar que siguen funcionando el primer toque, segundo toque y cierre fuera del contador y Geosoberanos.
 - Comprobar que las ayudas de hover y teclado siguen disponibles en PC.

@@ -2,7 +2,7 @@
 
 ## Estilo obligatorio
 
-Todo texto explicativo emergente nuevo o modificado debe usar el **«estilo de texto explicativo emergente maniatopia.com»**. La referencia visual es la descripción de GeoSoberanos mostrada por toque:
+Todo texto explicativo emergente nuevo o modificado debe usar el **«estilo de texto explicativo emergente maniatopia.com»**. La referencia visual es la descripción de Geosoberanos mostrada por toque:
 
 - Fuente Special Elite, alternativa monospace, peso 400, tamaño 16 px e interlineado 1.4.
 - Texto blanco, sin sombra; fondo negro con opacidad 0.9.
@@ -18,7 +18,7 @@ El CSS compartido es la única definición visual: `assets/tooltip.test.css` dur
 - No añadir un panel duplicado por clic en PC ni un cursor `help` («?»). Mantener el cursor propio de la acción real.
 - Retirar la ayuda al salir del elemento o perder el foco y permitir cerrarla con Escape. Asociarla al elemento mediante `aria-describedby` y `role="tooltip"`.
 - Aplicar siempre la [ley de exclusión del hover en móvil](mobile-hover-tooltips.md): las ayudas de PC no aparecen en móvil, ni brevemente al tocar. No crear ayudas por clic o toque salvo petición expresa del usuario.
-- Conservar las excepciones táctiles autorizadas, como el contador de visitantes y GeoSoberanos: deben abrir y cerrar por toque y cerrarse al tocar fuera. No situarlas bajo el dedo.
+- Conservar las excepciones táctiles autorizadas, como el contador de visitantes y Geosoberanos: deben abrir y cerrar por toque y cerrarse al tocar fuera. No situarlas bajo el dedo.
 - No interceptar ni exigir un segundo toque para navegar por enlaces o ejecutar otra acción. Si hace falta ayuda táctil en ellos, ofrecer un acceso específico que no impida la acción.
 - Mantener nombres accesibles, controles de teclado y descripciones actualizadas cuando cambia una acción.
 - Cargar Special Elite en las páginas que utilicen estas ayudas; para Google Fonts, anticipar la conexión, sin inventar URL de precarga.
@@ -30,11 +30,11 @@ Se revisaron las páginas HTML de la raíz, sus versiones de prueba, los recurso
 
 ### Implementado y oficializado
 
-- `universos.html`: las descripciones de GeoSoberanos y Amigos utilizan el emergente compartido en PC, sin `title`. GeoSoberanos conserva la apertura por toque solo en dispositivos táctiles; Amigos sigue siendo un enlace directo en móvil.
-- `assets/tooltip.css`: los emergentes `data-help` de Contacto, Créditos, Jan Space, Dónde estoy, Universos, Universos Amigos, StarCraft Tactics, Qué es Maniatopia y Shepherd comparten el estilo definido arriba. La descripción táctil de GeoSoberanos reutiliza esa misma definición.
+- `universos.html`: las descripciones de Geosoberanos y Amigos utilizan el emergente compartido en PC, sin `title`. Geosoberanos conserva la apertura por toque solo en dispositivos táctiles; Amigos sigue siendo un enlace directo en móvil.
+- `assets/tooltip.css`: los emergentes `data-help` de Contacto, Créditos, Jan Space, Dónde estoy, Universos, Universos Amigos, StarCraft Tactics, Qué es Maniatopia y Shepherd comparten el estilo definido arriba. La descripción táctil de Geosoberanos reutiliza esa misma definición.
 - `donde-estoy.html`, `que-es-maniatopia.html` y `Shepherd.html`: las explicaciones antes nativas pasan a `data-help`, incluidos los cambios de texto al abrir/cerrar bloques y pausar/reanudar Cocina de arte. En PC siguen disponibles; en móvil no se activan.
-- `index.html` y el JavaScript compartido bloquean el hover de PC también cuando el móvil emite eventos de ratón de compatibilidad. Se conservan las ayudas por toque del contador y GeoSoberanos, y los paneles de contenido por clic.
-- Validación: las diez páginas `.test` de la raíz mantienen hover/foco en PC y no insertan ni muestran fugazmente ayudas de PC al simular toque, foco y ratón en un dispositivo táctil. Verificados además apertura, segundo toque y cierre fuera del contador y GeoSoberanos.
+- `index.html` y el JavaScript compartido bloquean el hover de PC también cuando el móvil emite eventos de ratón de compatibilidad. Se conservan las ayudas por toque del contador y Geosoberanos, y los paneles de contenido por clic.
+- Validación: las diez páginas `.test` de la raíz mantienen hover/foco en PC y no insertan ni muestran fugazmente ayudas de PC al simular toque, foco y ratón en un dispositivo táctil. Verificados además apertura, segundo toque y cierre fuera del contador y Geosoberanos.
 - Promoción a los archivos oficiales autorizada por el usuario el 17 de noviembre de 2026.
 
 ### Elementos que todavía no cumplen el estilo

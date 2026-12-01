@@ -1,4 +1,4 @@
-const rolePriority = ['GeoSoberano', 'Artífice', 'Morador'];
+const rolePriority = ['Geosoberano', 'Artífice', 'Morador'];
 const roleNames = ['Huésped', ...rolePriority];
 
 export function countDiscordRoles(members) {

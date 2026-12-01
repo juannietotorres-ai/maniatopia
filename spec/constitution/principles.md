@@ -13,7 +13,7 @@ Estos principios orientan los cambios de la web y sus versiones de prueba.
 - Comprobar que los cambios funcionan en pantallas grandes y móviles.
 - Mantener legibles los textos y utilizables los controles de navegación sobre el fondo.
 - Respetar el idioma, la identidad visual y las convenciones existentes en cada página.
-- Las ayudas de hover son exclusivas de PC: aplicar siempre la [ley de exclusión del hover en móvil](../features/mobile-hover-tooltips.md). Solo crear emergentes por clic o toque en móvil si el usuario los solicita expresamente, sin retirar los ya autorizados, como el contador de visitantes y GeoSoberanos.
+- Las ayudas de hover son exclusivas de PC: aplicar siempre la [ley de exclusión del hover en móvil](../features/mobile-hover-tooltips.md). Solo crear emergentes por clic o toque en móvil si el usuario los solicita expresamente, sin retirar los ya autorizados, como el contador de visitantes y Geosoberanos.
 - Mantener los textos emergentes legibles y fuera de la zona que tapa el dedo, y facilitar también su acceso y cierre mediante teclado y tecnologías de asistencia.
 - Si un elemento ejecuta otra acción al tocarlo, diseñar un acceso táctil a la explicación que no impida esa acción.
 - Aplicar a todos los emergentes explicativos la [ley del estilo de texto explicativo emergente maniatopia.com](../features/explanatory-tooltips.md), sin duplicar la ayuda de PC con paneles por clic.
@@ -34,4 +34,4 @@ Estos principios orientan los cambios de la web y sus versiones de prueba.
 ## Contadores de visitas y roles
 
 - Mantener el conteo de visitas existente de GoatCounter; no añadir registro de visitantes con identificadores del navegador ni pedir consentimiento para ese registro.
-- Contar los roles desde los miembros devueltos por Discord. Cada ID de miembro cuenta una sola vez; `@everyone` corresponde a Huésped y los roles GeoSoberano, Artífice y Morador tienen prioridad sobre esa categoría.
+- Contar los roles desde los miembros devueltos por Discord. Cada ID de miembro cuenta una sola vez; `@everyone` corresponde a Huésped y los roles Geosoberano, Artífice y Morador tienen prioridad sobre esa categoría.
