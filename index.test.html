@@ -521,7 +521,7 @@
                 window.ManiatopiaDiscordRoleRequest = request;
 
                 status.textContent = hasRoleCounts ? 'Actualizando roles de Discord...' : 'Cargando roles de Discord...';
-                fetch('https://maniatopia-miembros.maniatopiamail.workers.dev/api/miembros')
+                fetch('https://api-discord.maniatopia.com/api/miembros')
                     .then(function (response) {
                         if (!response.ok) throw new Error('Error HTTP: ' + response.status);
                         return response.json();
