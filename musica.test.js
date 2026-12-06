@@ -225,8 +225,8 @@
                             (match, before, specifier, after) => before + new URL(specifier, url).href + after
                         );
                         const blob = new Blob([code], { type: 'text/javascript' });
-                        const url = URL.createObjectURL(blob);
-                        import(url).finally(() => URL.revokeObjectURL(url)).catch((err) => console.error(err));
+                        const moduleUrl = URL.createObjectURL(blob);
+                        import(moduleUrl).finally(() => URL.revokeObjectURL(moduleUrl)).catch((err) => console.error(err));
                     } else {
                         new Function(script.code)();
                     }

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maniatopia - Dónde estoy | Lugar de la locura</title>
     <meta name="description" content="Refugio de Maniatopia Universe.">
-    
+
 <!-- FAVICON DE LA GALAXIA -->
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    
+
     <link rel="preload" href="assets/Fonts-ttf/FrederickatheGreat-Regular.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=GFS+Didot&display=swap" rel="stylesheet">
-    
+
     <style>
         @font-face {
             font-family: 'Fredericka the Great';
@@ -936,6 +936,7 @@
         const letterButton = document.getElementById('letter-button');
         const letterDialog = document.getElementById('letter-dialog');
         const letterScroll = document.getElementById('letter-scroll');
+        let letterFontRun = 0;
 
         function updateLetterFade() {
             const remaining = letterScroll.scrollHeight - letterScroll.clientHeight - letterScroll.scrollTop;
@@ -944,16 +945,28 @@
         }
 
         letterButton.addEventListener('click', () => {
+            const run = ++letterFontRun;
+            const letterFontElements = [letterScroll, ...letterScroll.querySelectorAll('.letter-question, .letter-signature')];
+            letterScroll.style.visibility = 'hidden';
+            letterFontElements.forEach((element) => { element.style.fontFamily = ''; });
             letterDialog.showModal();
             letterScroll.scrollTop = 0;
             updateLetterFade();
-            document.fonts.ready.then(updateLetterFade);
+            loadDisplayFont('400 1em "Merienda"', letterScroll.textContent).then((loaded) => {
+                if (run !== letterFontRun || !letterDialog.open) return;
+                if (!loaded) letterFontElements.forEach((element) => { element.style.fontFamily = 'cursive'; });
+                letterScroll.style.visibility = '';
+                updateLetterFade();
+            });
         });
         document.getElementById('letter-close').addEventListener('click', () => letterDialog.close());
         letterDialog.addEventListener('click', (event) => {
             if (event.target === letterDialog) letterDialog.close();
         });
-        letterDialog.addEventListener('close', () => letterButton.focus());
+        letterDialog.addEventListener('close', () => {
+            letterFontRun++;
+            letterButton.focus();
+        });
         letterScroll.addEventListener('scroll', updateLetterFade);
         window.addEventListener('resize', updateLetterFade);
 
@@ -2060,6 +2073,27 @@
             if (!reducedMotion.matches) refugeTimer = window.setTimeout(showRefugeExposure, randomBetween(refugeGapMin, refugeGapMax) * 1000);
         }
 
+        function loadDisplayFont(spec, text) {
+            let timer;
+            const load = document.fonts.load(spec, text).then((faces) => {
+                if (!faces.length) throw new Error('No se encontró la fuente ' + spec);
+                return true;
+            }).catch((error) => {
+                console.error('No se pudo cargar la fuente:', error);
+                return false;
+            });
+            const timeout = new Promise((resolve) => {
+                timer = window.setTimeout(() => {
+                    console.warn('Se agotó el tiempo de carga de la fuente:', spec);
+                    resolve(false);
+                }, 800);
+            });
+            return Promise.race([load, timeout]).then((loaded) => {
+                window.clearTimeout(timer);
+                return loaded;
+            });
+        }
+
         async function showRefugeExposure() {
             const run = ++refugeRun;
             window.clearTimeout(refugeTimer);
@@ -2081,8 +2115,8 @@
                     { ...item, text: lines.slice(phrase.splitAfterLine).join('\n'), size: item.size * 1.3, band: 'below' }
                 ];
             });
-            const fontLoads = items.map((item) => document.fonts.load(`${item.phrase.italic ? 'italic ' : ''}${item.font.weight} ${item.size}px ${item.font.family}`, item.phrase.text).catch(() => {}));
-            await Promise.race([Promise.all(fontLoads), new Promise((resolve) => window.setTimeout(resolve, 800))]);
+            const fontLoads = items.map((item) => loadDisplayFont(`${item.phrase.italic ? 'italic ' : ''}${item.font.weight} ${item.size}px ${item.font.family}`, item.text));
+            const fontsLoaded = await Promise.all(fontLoads);
             if (run !== refugeRun || refugeStage.hidden) return;
 
             // Texts still on screen are avoided when possible, but may be overlapped as they leave.
@@ -2092,7 +2126,7 @@
                 above: { top: 0, bottom: Math.min(...hard.map((box) => box.top)) - 10 },
                 below: { top: Math.max(...hard.map((box) => box.bottom)) + 10, bottom: window.innerHeight }
             };
-            items.forEach((item) => {
+            items.forEach((item, index) => {
                 const element = document.createElement('span');
                 element.className = 'refuge-phrase';
                 element.classList.toggle('refuge-fixed-lines', !!item.phrase.fixedLines);
@@ -2111,7 +2145,7 @@
                 spoken.textContent = item.text;
                 element.append(visual, spoken);
                 if (item.phrase.lang) element.lang = item.phrase.lang;
-                element.style.fontFamily = item.font.family;
+                element.style.fontFamily = fontsLoaded[index] ? item.font.family : item.font.family.slice(item.font.family.indexOf(',') + 1).trim();
                 element.style.fontWeight = item.font.weight;
                 element.style.fontSize = item.size + 'px';
                 element.style.color = item.color;
@@ -2143,7 +2177,25 @@
             refugeStage.replaceChildren();
         }
 
+        let blockFontRun = 0;
+        function showBlockFonts(button, groups) {
+            const run = ++blockFontRun;
+            groups.forEach((group) => group.elements.forEach((element) => {
+                element.style.visibility = 'hidden';
+                element.style.fontFamily = '';
+            }));
+            Promise.all(groups.map((group) => loadDisplayFont(group.font, group.text))).then((loaded) => {
+                if (run !== blockFontRun || activeBlock !== button) return;
+                groups.forEach((group, index) => group.elements.forEach((element) => {
+                    if (!loaded[index]) element.style.fontFamily = group.fallback;
+                    element.style.visibility = '';
+                }));
+                layoutBlocks();
+            });
+        }
+
         function closeBlock() {
+            blockFontRun++;
             window.clearTimeout(cycleTimer);
             cycleTimer = null;
             clearBlockHighlights();
@@ -2199,6 +2251,10 @@
                     homeDetail.hidden = false;
                     document.body.classList.add('home-active');
                 } else if (button.dataset.block === 'forum') {
+                    showBlockFonts(button, [
+                        { elements: [forumPhrase], font: 'italic 400 1em "Alegreya"', fallback: 'serif' },
+                        { elements: [forumTranslation], font: '400 1em "Old Newspaper Types"', fallback: 'serif' }
+                    ]);
                     forumDetail.hidden = false;
                     forumTranslation.hidden = false;
                     forumFrame.hidden = false;
@@ -2210,6 +2266,9 @@
                     updateForumCycle();
                     document.fonts.ready.then(layoutBlocks);
                 } else if (button.dataset.block === 'art') {
+                    showBlockFonts(button, [
+                        { elements: [artInvitation], font: '400 1em "Shadows Into Light"', fallback: 'cursive' }
+                    ]);
                     document.body.classList.add('art-active');
                     artStage.hidden = false;
                     artError.hidden = true;
@@ -2232,12 +2291,12 @@
                     layoutBlocks();
                     showRefugeExposure();
                 } else if (button.dataset.block === 'space') {
+                    showBlockFonts(button, [
+                        { elements: Array.from(spaceStage.querySelectorAll('.space-text')), font: '400 1em "Kaushan Script"', fallback: 'cursive' }
+                    ]);
                     if (!spacePoster.getAttribute('src')) spacePoster.src = spacePoster.dataset.src;
                     spaceStage.hidden = false;
                     spaceScroll.scrollTop = 0;
-                    document.fonts.load('1em "Kaushan Script"').then(() => {
-                        if (activeBlock === button) layoutBlocks();
-                    });
                 }
                 layoutBlocks();
             });
