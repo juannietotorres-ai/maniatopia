@@ -86,8 +86,9 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: safe center;
             gap: 9cqw;
+            overflow-y: auto;
             text-align: center;
             color: #3b2410;
         }
@@ -95,13 +96,13 @@
         .papiro-title {
             font-family: 'Almendra', 'Cinzel', serif;
             font-weight: 700;
-            font-size: 8.4cqw;
+            font-size: calc(8.4cqw + 3pt);
             line-height: 1.25;
         }
 
         .papiro-download {
             font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-            font-size: 4.6cqw;
+            font-size: calc(4.6cqw + 3pt);
             font-weight: 600;
             color: #3b2410;
             overflow-wrap: anywhere;
@@ -138,34 +139,33 @@
             filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
         }
 
-        .toast {
-            position: fixed;
+        .board-papiro {
             top: calc(var(--pad) + var(--logo-w) * 466 / 1150 + 8px);
+            left: auto;
             right: var(--pad);
-            width: var(--logo-w);
-            padding: 22px 16px;
-            text-align: center;
-            font-family: 'Almendra', 'Cinzel', serif;
-            font-weight: 700;
-            font-size: clamp(1.4rem, 2.6vw, 2.2rem);
-            color: #3b2410;
-            background: linear-gradient(135deg, #f3dba4, #e2bd78);
-            border: 2px solid #8a5a24;
-            border-radius: 14px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
-            z-index: 30;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transform: translateY(-8px);
-            transition: opacity 250ms ease, transform 250ms ease, visibility 0s linear 250ms;
+            height: calc(100vh - var(--pad) - var(--logo-w) * 466 / 1150 - 28px);
         }
 
-        .toast.is-visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-            transition: opacity 250ms ease, transform 250ms ease, visibility 0s;
+        .board-papiro .papiro-content {
+            font-family: 'Almendra', 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 6cqw;
+            line-height: 1.25;
+            gap: 6cqw;
+        }
+
+        .board-papiro a {
+            padding: 0.35em 0.5em;
+            color: #3b2410;
+            background: #f3dba4;
+            border: 2px solid #8a5a24;
+            border-radius: 0.4em;
+            text-decoration: none;
+        }
+
+        .board-papiro a:hover,
+        .board-papiro a:focus-visible {
+            color: #8a2a0a;
         }
 
         .back-link {
@@ -194,8 +194,7 @@
             }
 
             .game-logo,
-            .board-game-btn,
-            .toast {
+            .board-game-btn {
                 left: calc((100% - var(--logo-w)) / 2);
                 right: auto;
             }
@@ -213,25 +212,33 @@
                 width: var(--logo-w);
             }
 
-            .toast {
+            .board-papiro {
                 top: calc(var(--pad) + var(--logo-w) * 305 / 760 + 18px + var(--logo-w) * 466 / 1150 + 8px);
+                right: auto;
+                width: min(80vw, calc((100vh - var(--pad) - var(--logo-w) * 305 / 760 - 18px - var(--logo-w) * 466 / 1150 - 28px) * 2 / 3));
+                height: auto;
             }
         }
     </style>
 </head>
 <body>
     <div class="papiro" id="papiro" role="region" aria-label="Descargas de Shepherd the Game">
-        <div class="papiro-content">
+        <div class="papiro-content" tabindex="0">
             <p class="papiro-title">Versiones en construcción de Shepherd the Game descargables</p>
-            <a class="papiro-download" href="https://drive.google.com/file/d/1tiCb6cT5QSwajiZgl6S2QtG0R_yy7G1Z/view?usp=sharing" target="_blank" rel="noopener noreferrer">Shepherd-Videogame0.1.exe</a>
+            <a class="papiro-download" href="https://drive.google.com/file/d/1k895SryFqianwa-v0Kgs9epgnn8sxlEL/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Shepherd-<wbr>Videogame0.2.exe</a>
         </div>
     </div>
 
     <button class="game-logo" id="game-logo" type="button" aria-label="Shepherd - The Game: mostrar descargas" aria-expanded="false" aria-controls="papiro"></button>
 
-    <button class="board-game-btn" id="board-game-btn" type="button" aria-label="Shepherd - Board Game" data-help="Shepherd - Board Game"></button>
+    <button class="board-game-btn" id="board-game-btn" type="button" aria-label="Shepherd - Board Game" aria-expanded="false" aria-controls="board-papiro" data-help="Shepherd - Board Game"></button>
 
-    <div class="toast" id="toast" role="status" aria-live="polite">Trabajando en ello</div>
+    <div class="papiro board-papiro" id="board-papiro" role="region" aria-label="Información de Shepherd Board Game">
+        <div class="papiro-content" tabindex="0">
+            <p>Aquí nace todo: Shepherd, el juego de dados de apuestas. Adentrate si quieres saber más.</p>
+            <a href="shepherd-board-game.html">Conocer el Shepherd</a>
+        </div>
+    </div>
 
     <a class="back-link" href="universos.html" aria-label="Volver" data-help="Volver"></a>
 
@@ -239,38 +246,46 @@
         const logo = document.getElementById('game-logo');
         const papiro = document.getElementById('papiro');
         const boardBtn = document.getElementById('board-game-btn');
-        const toast = document.getElementById('toast');
+        const boardPapiro = document.getElementById('board-papiro');
 
         function setPapiro(open) {
+            if (!open && papiro.contains(document.activeElement)) {
+                logo.focus();
+            }
             papiro.classList.toggle('is-open', open);
             logo.setAttribute('aria-expanded', String(open));
         }
 
-        function setToast(visible) {
-            toast.classList.toggle('is-visible', visible);
+        function setBoardPapiro(open) {
+            if (!open && boardPapiro.contains(document.activeElement)) {
+                boardBtn.focus();
+            }
+            boardPapiro.classList.toggle('is-open', open);
+            boardBtn.setAttribute('aria-expanded', String(open));
         }
 
         logo.addEventListener('click', (e) => {
             e.stopPropagation();
-            setToast(false);
+            setBoardPapiro(false);
             setPapiro(!papiro.classList.contains('is-open'));
         });
 
         boardBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             setPapiro(false);
-            setToast(true);
+            setBoardPapiro(!boardPapiro.classList.contains('is-open'));
         });
 
         papiro.addEventListener('click', (e) => e.stopPropagation());
+        boardPapiro.addEventListener('click', (e) => e.stopPropagation());
         window.addEventListener('click', () => {
             setPapiro(false);
-            setToast(false);
+            setBoardPapiro(false);
         });
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 setPapiro(false);
-                setToast(false);
+                setBoardPapiro(false);
             }
         });
     </script>
