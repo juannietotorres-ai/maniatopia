@@ -337,8 +337,9 @@
             .logo-container { width: 96vw; top: 44%; }
             .content { top: calc(44% + 19vw); bottom: auto; }
             p.subtitle { font-size: 1.1rem; letter-spacing: 1px; }
-            #gramofono-container { width: min(183.75px, calc(100vw - 206.75px)); height: min(183.75px, calc(100vw - 206.75px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); right: 15px; }
-            #menu-container { bottom: 15px; left: 8px; width: 183.75px; height: 183.75px; }
+            #gramofono-container { width: min(147px, calc(80vw - 165.4px)); height: min(147px, calc(80vw - 165.4px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); right: 15px; }
+            /* Alinea los bordes visibles de la puerta y el logo, descontando sus márgenes transparentes. */
+            #menu-container { bottom: 15px; left: calc(5.886vw - 35.85px); width: 183.75px; height: 183.75px; }
             #menu-btn { width: 183.75px; height: 183.75px; }
             #menu-dropdown { width: min(88vw, 480px); height: min(76vh, 620px); min-height: 260px; }
             #menu-container.is-open #menu-btn { transform: translate(115px, -105px) scale(2.5) rotate(7deg) rotateY(-35deg); }

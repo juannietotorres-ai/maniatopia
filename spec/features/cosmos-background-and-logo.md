@@ -20,6 +20,7 @@ Probar el fondo `maniatopia-cosmos.jpg` y el logo transparente `maniatopia-logo.
 - La portada de prueba carga `maniatopia-logo.png`; el logo queda centrado y el fondo se ve a su alrededor.
 - «CONSTRUYENDO» permanece centrado cerca de la base, incluso en móvil.
 - La puerta aparece a 250% del tamaño anterior abajo a la izquierda; al activarla, crece otras 2,5 veces y se desplaza hacia arriba y a la derecha mientras revela el interior negro, también en móvil.
+- En móvil, el borde visible de la puerta coincide con el margen izquierdo visible del logo de portada y mantiene la misma posición en las páginas de prueba que la incluyen.
 - Inicio solo muestra el símbolo de casa; «¿Dónde estoy?» usa Homemade Apple con tonos naranja fuego animados y Contacto usa Special Elite. Los tres enlaces llevan a las versiones `- TEST`.
 - El texto descriptivo de ambas páginas «¿Dónde estoy?» aparece centrado en Homemade Apple; la versión de prueba usa `CoalhandLuke TRIAL.ttf` local en el texto principal, conserva Homemade Apple en el enlace del menú y usa un naranja fijo `#ff4b08` sin animación de fuego.
 - El texto descriptivo de ambas páginas «¿Dónde estoy?» usa un tamaño aproximadamente 60% mayor que el diseño anterior, tanto en escritorio como en móvil.

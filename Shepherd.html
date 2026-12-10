@@ -191,6 +191,7 @@
             :root {
                 --pad: 20px;
                 --logo-w: min(255px, calc(100vw - 40px), 29vh);
+                --game-papiro-width: min(80vw, calc((100vh - var(--pad) - var(--logo-w) * 305 / 760 - 8px) * 2 / 3));
             }
 
             .game-logo,
@@ -201,7 +202,7 @@
 
             .papiro {
                 left: 50%;
-                width: min(80vw, calc((100vh - var(--pad) - var(--logo-w) * 305 / 760 - 8px) * 2 / 3));
+                width: var(--game-papiro-width);
                 height: auto;
                 max-width: none;
                 transform: translateX(-50%);
@@ -217,6 +218,10 @@
                 right: auto;
                 width: min(80vw, calc((100vh - var(--pad) - var(--logo-w) * 305 / 760 - 18px - var(--logo-w) * 466 / 1150 - 28px) * 2 / 3));
                 height: auto;
+            }
+
+            .board-papiro .papiro-content {
+                font-size: calc(var(--game-papiro-width) * 0.084 + 3pt);
             }
         }
     </style>

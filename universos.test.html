@@ -100,7 +100,7 @@
             display: block;
             width: clamp(150px, 22vw, 300px);
             aspect-ratio: 1;
-            background: url('assets/images/jantrazo.png') center / contain no-repeat;
+            background: url('assets/images/jantrazo-torres.png') center / contain no-repeat;
         }
 
         .shepherd-logo:hover,
@@ -330,13 +330,12 @@
 
         /* --- MÓVIL --- */
         @media (max-width: 768px) {
-            #menu-container { bottom: 15px; left: 8px; width: 183.75px; height: 183.75px; }
+            #menu-container { bottom: 15px; left: calc(5.886vw - 35.85px); width: 183.75px; height: 183.75px; }
             #menu-btn { width: 183.75px; height: 183.75px; }
             .page-title { font-size: 1.375rem; }
             .shepherd-logo { margin-left: 8px; }
             .shepherd-logo span {
                 width: clamp(170.625px, 25.025vw, 341.25px);
-                background-position: -42.857% center;
             }
             .friends-link { right: 8px; bottom: 15px; width: 131.25px; min-width: 0; height: 131.25px; font-size: 1.375rem; }
             #menu-dropdown { width: min(88vw, 480px); height: min(76vh, 620px); min-height: 260px; }
