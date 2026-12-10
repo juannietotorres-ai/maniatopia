@@ -337,7 +337,9 @@
             .logo-container { width: 96vw; top: 44%; }
             .content { top: calc(44% + 19vw); bottom: auto; }
             p.subtitle { font-size: 1.1rem; letter-spacing: 1px; }
-            #gramofono-container { width: min(147px, calc(80vw - 165.4px)); height: min(147px, calc(80vw - 165.4px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); right: 15px; }
+            #gramofono-container { width: min(147px, calc(80vw - 165.4px)); height: min(147px, calc(80vw - 165.4px));             bottom: 32.3px; right: 15px; }
+                        /* La base del GIF se apoya a la misma altura que la base visible de la puerta y no cambia con el latido. */
+                        #gramofono-img, #gramofono-canvas { transform-origin: center bottom; }
             /* Alinea los bordes visibles de la puerta y el logo, descontando sus márgenes transparentes. */
             #menu-container { bottom: 15px; left: calc(5.886vw - 35.85px); width: 183.75px; height: 183.75px; }
             #menu-btn { width: 183.75px; height: 183.75px; }
