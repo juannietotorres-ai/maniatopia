@@ -17,6 +17,7 @@ El CSS compartido es la única definición visual: `assets/tooltip.test.css` dur
 - En PC, usar `data-help` con el JavaScript compartido para mostrar una única ayuda al pasar el ratón o recibir foco de teclado. No usar `title`: su aspecto depende del navegador y no admite este estilo.
 - No añadir un panel duplicado por clic en PC ni un cursor `help` («?»). Mantener el cursor propio de la acción real.
 - Retirar la ayuda al salir del elemento o perder el foco y permitir cerrarla con Escape. Asociarla al elemento mediante `aria-describedby` y `role="tooltip"`.
+- Mostrar los textos emergentes por encima del logo de Maniatopia.
 - Aplicar siempre la [ley de exclusión del hover en móvil](mobile-hover-tooltips.md): las ayudas de PC no aparecen en móvil, ni brevemente al tocar. No crear ayudas por clic o toque salvo petición expresa del usuario.
 - Conservar las excepciones táctiles autorizadas, como el contador de visitantes y Geosoberanos: deben abrir y cerrar por toque y cerrarse al tocar fuera. No situarlas bajo el dedo.
 - No interceptar ni exigir un segundo toque para navegar por enlaces o ejecutar otra acción. Si hace falta ayuda táctil en ellos, ofrecer un acceso específico que no impida la acción.

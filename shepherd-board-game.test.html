@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shepherd Board Game - Maniatopia</title>
+    <meta name="description" content="Conoce Shepherd, el juego de dados, y sus reglas y herramientas.">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/tooltip.test.css">
+    <script defer src="assets/tooltip.test.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: url('assets/images/fondo-shepherd.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .board-content {
+            flex: 1 0 auto;
+            width: min(1100px, calc(100% - 64px));
+            margin: 32px auto;
+            color: #fff;
+            text-shadow: 0 2px 4px #000, 0 0 14px #000, 0 0 6px #000;
+            font: 700 clamp(1.15rem, 2vw, 1.5rem)/1.45 'Almendra', 'Cinzel', serif;
+        }
+
+        .board-content p { margin: 0 0 1em; }
+        .board-content p:last-child { margin-bottom: 0; }
+        .board-content a { color: #ffeba8; overflow-wrap: anywhere; }
+        .board-content a:hover,
+        .board-content a:focus-visible { color: #fff; }
+
+        .back-link {
+            display: block;
+            flex-shrink: 0;
+            width: clamp(150px, 18vw, 260px);
+            margin: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+            aspect-ratio: 1240 / 590;
+            background: url('assets/images/Volver-Shepherd.png') no-repeat;
+            background-size: 113.55% auto;
+            background-position: 47.6% 53.4%;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+        }
+
+        @media (max-width: 768px) {
+            .board-content {
+                width: calc(100% - 32px);
+                margin: 16px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="board-content">
+        <p>Bienvenido al Shepherd, juego de creación casera, inspirado en los antiguos juegos de dados de apuestas.</p>
+        <p>Concebido desde y para juegos de rol como D&amp;D. De esta pequeña idea que no pretende lucro, pero sí abrirse hueco en el mercado, nacen otras ideas: como maniatopia o una "aventura grafica narrativa" (gestandose) que pretende ser la joya de la corona.</p>
+        <p>Si quieres familiarizarte con el juego de mesa aquí te dejo tanto el reglamento del juego (o minijuego según se mire) y también otras herramientas relacionadas con el juego de dados físico.</p>
+        <p>Reglamento por Molothamp:<br>
+            ·Docx: <a href="https://docs.google.com/document/d/1Vq7uGD4IHZoSeaQfrqHSrEXi3C0GwAVa/edit?usp=drive_link&amp;ouid=113389885636580196390&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">https://docs.google.com/document/d/1Vq7uGD4IHZoSeaQfrqHSrEXi3C0GwAVa/edit?usp=drive_link&amp;ouid=113389885636580196390&amp;rtpof=true&amp;sd=true</a><br>
+            ·PDF: <a href="https://drive.google.com/file/d/1UpZ6kHFhoa7ZbQtzK2N2u6bWEqwvZXKu/view?usp=drive_link" target="_blank" rel="noopener noreferrer">https://drive.google.com/file/d/1UpZ6kHFhoa7ZbQtzK2N2u6bWEqwvZXKu/view?usp=drive_link</a>
+        </p>
+        <p>Herramientas juego físco:<br>
+            <a href="https://drive.google.com/file/d/1BKoJeS3RvOA1lh5ci9XlXs0EVyFvrQyY/view?usp=drive_link" target="_blank" rel="noopener noreferrer">https://drive.google.com/file/d/1BKoJeS3RvOA1lh5ci9XlXs0EVyFvrQyY/view?usp=drive_link</a>
+        </p>
+    </main>
+    <a class="back-link" href="Shepherd.test.html" aria-label="Volver a Shepherd" data-help="Volver a Shepherd"></a>
+    <script src="musica.test.js"></script>
+</body>
+</html>

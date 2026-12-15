@@ -44,3 +44,31 @@ export function countDiscordRoles(members) {
 
     return { counts, colors };
 }
+
+const cacheKey = 'maniatopiaDiscordRoleCountsV1';
+
+export function readCachedDiscordRoles(storage) {
+    try {
+        const raw = storage.getItem(cacheKey);
+        if (raw === null) return null;
+        const result = JSON.parse(raw);
+        if (!result || !result.counts || !result.colors ||
+            !roleNames.every(role => Number.isSafeInteger(result.counts[role]) && result.counts[role] >= 0) ||
+            !rolePriority.every(role => result.colors[role] === undefined ||
+                (typeof result.colors[role] === 'string' && /^#[0-9a-f]{6}$/i.test(result.colors[role])))) {
+            throw new TypeError('Los roles guardados no son válidos');
+        }
+        return result;
+    } catch (error) {
+        console.error('No se pudieron leer los roles guardados:', error);
+        return null;
+    }
+}
+
+export function cacheDiscordRoles(storage, result) {
+    try {
+        storage.setItem(cacheKey, JSON.stringify(result));
+    } catch (error) {
+        console.error('No se pudieron guardar los roles de Discord:', error);
+    }
+}
