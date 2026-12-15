@@ -84,6 +84,31 @@
             position: relative;
         }
 
+        .interaction-hint {
+            position: absolute;
+            top: max(calc(8% - 1lh), calc(50% - 50vh + 32px));
+            left: 50%;
+            width: calc(100vw - 32px);
+            transform: translateX(-50%);
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .interaction-hint br {
+            display: none;
+        }
+
+        .interaction-hint.is-timed {
+            animation: hideInteractionHint 1s ease 4s forwards;
+        }
+
+        @keyframes hideInteractionHint {
+            to { opacity: 0; visibility: hidden; }
+        }
+
         .dots::after {
             content: '';
             position: absolute;
@@ -337,6 +362,8 @@
             .logo-container { width: 96vw; top: 44%; }
             .content { top: calc(44% + 19vw); bottom: auto; }
             p.subtitle { font-size: 1.1rem; letter-spacing: 1px; }
+            .interaction-hint { top: auto; bottom: calc(100% + 12px); font-size: clamp(0.8rem, 4.5vw, 1.1rem); letter-spacing: 1px; }
+            .interaction-hint br { display: initial; }
             #gramofono-container { width: min(147px, calc(80vw - 165.4px)); height: min(147px, calc(80vw - 165.4px));             bottom: 32.3px; right: 15px; }
                         /* La base del GIF se apoya a la misma altura que la base visible de la puerta y no cambia con el latido. */
                         #gramofono-img, #gramofono-canvas { transform-origin: center bottom; }
@@ -417,6 +444,7 @@
             .stickman-svg .leg, .stickman-svg .knee, .stickman-svg .arm { animation: none; }
             #menu-btn, #menu-dropdown, #menu-dropdown a, .home-icon { transition-duration: 0.01ms; }
             #menu-dropdown .nav-location, #menu-dropdown .nav-universes { animation: none; }
+            .interaction-hint.is-timed { animation-duration: 0.01ms; }
         }
     </style>
     <link rel="stylesheet" href="assets/agora-menu.css?v=20261106-3">
@@ -426,14 +454,59 @@
 <body>
 
     <!-- LOGOTIPO TRANSPARENTE DE MANIATOPIA -->
-    <h1 class="logo-container">
-        <img src="assets/images/maniatopia-logo.png" alt="Maniatopia">
-    </h1>
+    <div class="logo-container">
+        <p class="interaction-hint" id="interaction-hint" hidden>Toquetea los elementos<br> de la web para interactuar</p>
+        <h1><img src="assets/images/maniatopia-logo.png" alt="Maniatopia"></h1>
+    </div>
 
     <!-- TEXTO CENTRAL -->
     <div class="content">
         <p class="subtitle"><span id="subtitle-word">CONSTRUYENDO</span><span class="dots"></span></p>
     </div>
+
+    <script>
+        (function () {
+            const hint = document.getElementById('interaction-hint');
+            let active = true;
+
+            async function showHint() {
+                try {
+                    if (sessionStorage.getItem('maniatopiaInteractionHintShown')) return;
+                } catch (error) {
+                    console.error('No se pudo consultar el estado del mensaje de bienvenida:', error);
+                }
+
+                let timer;
+                let loaded = false;
+                try {
+                    loaded = await Promise.race([
+                        document.fonts.load('400 1em "Cinzel"', hint.textContent).then((faces) => faces.length > 0),
+                        new Promise((resolve) => { timer = window.setTimeout(() => resolve(false), 800); })
+                    ]);
+                    if (!loaded) console.warn('No se pudo cargar a tiempo la fuente del mensaje de bienvenida.');
+                } catch (error) {
+                    console.error('No se pudo cargar la fuente del mensaje de bienvenida:', error);
+                } finally {
+                    window.clearTimeout(timer);
+                }
+                if (!active || !hint.isConnected) return;
+                if (!loaded) hint.style.fontFamily = 'serif';
+                try {
+                    sessionStorage.setItem('maniatopiaInteractionHintShown', '1');
+                } catch (error) {
+                    console.error('No se pudo guardar el estado del mensaje de bienvenida:', error);
+                }
+                hint.classList.add('is-timed');
+                hint.hidden = false;
+            }
+
+            window.addEventListener('pagehide', function () {
+                active = false;
+                hint.hidden = true;
+            });
+            showHint();
+        })();
+    </script>
 
     <!-- CONTADOR DE VISITANTES (GoatCounter) -->
     <button class="maniatopia-counter-container" type="button" data-tooltip="Visitantes y roles de Discord de Maniatopia" aria-label="Visitantes y roles de Discord de Maniatopia" aria-expanded="false" aria-controls="visitor-counter-hint">
