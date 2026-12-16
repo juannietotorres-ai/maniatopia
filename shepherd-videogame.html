@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shepherd Videogame - Maniatopia</title>
+    <meta name="description" content="Conoce Shepherd el videojuego y descarga sus versiones en construcción.">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: url('assets/images/fondo-shepherd.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .game-content {
+            flex: 1 0 auto;
+            width: min(1100px, calc(100% - 64px));
+            margin: 32px auto;
+            color: #fff;
+            text-shadow: 0 2px 4px #000, 0 0 14px #000, 0 0 6px #000;
+            font: 700 clamp(1.15rem, 2vw, 1.5rem)/1.45 'Almendra', 'Cinzel', serif;
+        }
+
+        .game-content p { margin: 0 0 1em; }
+        .game-content p:last-child { margin-bottom: 0; }
+        .game-content a { color: #ffeba8; overflow-wrap: anywhere; }
+        .game-content a:hover,
+        .game-content a:focus-visible { color: #fff; }
+
+        .back-link {
+            display: block;
+            flex-shrink: 0;
+            width: clamp(150px, 18vw, 260px);
+            margin: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+            aspect-ratio: 1240 / 590;
+            background: url('assets/images/Volver-Shepherd.png') no-repeat;
+            background-size: 113.55% auto;
+            background-position: 47.6% 53.4%;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+        }
+
+        @media (max-width: 768px) {
+            .game-content {
+                width: calc(100% - 32px);
+                margin: 16px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="game-content">
+        <p>Shepherd - el videojuego, nace de la necesidad de introducir de una manera divertida e interactiva las reglas del juego de dados, dado que de otra manera solo dispondríamos del extenso manual creado por Molothamp, que es de más difícil digestión.</p>
+        <p>Este videojuego, además, es mi prueba de fuego para aprender a usar Godot, una gran herramienta para los amantes de los videojuegos que quieran adentrarse en el mundo de la creación.</p>
+        <p>Aquí iré colgando las <em>builds</em> del juego, que iré actualizando a medida que el proyecto vaya avanzando.</p>
+        <p>En un futuro me encantaría crear una aventura gráfica narrativa que incluya <strong>Shepherd</strong> como minijuego, pero este es un proyecto mucho más amplio que requerirá tiempo para fraguarse.</p>
+        <p>Cualquiera que esté empezando a usar Godot y requiera asesoramiento, ayuda o incluso quiera hacerse partícipe de los proyectos aquí plasmados, no dude en hacérmelo saber: compartir conocimiento en comunidad nos hace más fuertes.</p>
+        <p>Dejo por aquí esas "builds" del juego en construcción para todo aquel que desee probarlas:<br>
+            - <a href="https://drive.google.com/file/d/17znYx25OWGu0m1-gdjvUqgYszd8LlWKY/view?usp=drive_link" target="_blank" rel="noopener noreferrer">0.1</a><br>
+            - <a href="https://drive.google.com/file/d/1k895SryFqianwa-v0Kgs9epgnn8sxlEL/view?usp=drive_link" target="_blank" rel="noopener noreferrer">0.2</a><br>
+            - <a href="https://drive.google.com/file/d/1keZIvY_8MOdCF65HJypdN1o2YS0PZnXE/view?usp=drive_link" target="_blank" rel="noopener noreferrer">0.3 (last version)</a>
+        </p>
+        <p>Espero guste y disfrutéis del trabajo.</p>
+    </main>
+    <a class="back-link" href="Shepherd.html" aria-label="Volver a Shepherd"></a>
+    <script src="musica.js"></script>
+</body>
+</html>
