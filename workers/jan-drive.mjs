@@ -36,6 +36,25 @@ async function listFolder(folderId, apiKey) {
     return files;
 }
 
+function isTextFile(file) {
+    return file.mimeType === 'application/vnd.google-apps.document' ||
+        (typeof file.mimeType === 'string' && file.mimeType.startsWith('text/'));
+}
+
+async function readFile(file, apiKey) {
+    const url = new URL(`https://www.googleapis.com/drive/v3/files/${file.id}`);
+    url.searchParams.set('key', apiKey);
+    if (file.mimeType === 'application/vnd.google-apps.document') {
+        url.pathname += '/export';
+        url.searchParams.set('mimeType', 'text/plain');
+    } else {
+        url.searchParams.set('alt', 'media');
+    }
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Google Drive respondió con HTTP ${response.status}`);
+    return response.text();
+}
+
 export default {
     async fetch(request, env) {
         const origin = request.headers.get('Origin');
@@ -47,13 +66,15 @@ export default {
         if (!env.DRIVE_API_KEY) return respond({ error: 'Google Drive no está configurado.' }, 503);
 
         let path;
+        const fileId = new URL(request.url).searchParams.get('file');
         try {
             path = JSON.parse(new URL(request.url).searchParams.get('path') || '[]');
         } catch {
             return respond({ error: 'Ruta no válida.' }, 400);
         }
         if (!Array.isArray(path) || path.length > 32 ||
-            path.some((id) => typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id))) {
+            path.some((id) => typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id)) ||
+            (fileId !== null && !/^[a-zA-Z0-9_-]+$/.test(fileId))) {
             return respond({ error: 'Ruta no válida.' }, 400);
         }
 
@@ -64,6 +85,12 @@ export default {
                     return respond({ error: 'Directorio no encontrado.' }, 404);
                 }
                 files = await listFolder(id, env.DRIVE_API_KEY);
+            }
+            if (fileId !== null) {
+                const file = files.find((entry) => entry.id === fileId && entry.mimeType !== FOLDER_MIME);
+                if (!file) return respond({ error: 'Archivo no encontrado.' }, 404);
+                if (!isTextFile(file)) return respond({ error: 'TYPE solo puede mostrar archivos de texto.' }, 415);
+                return respond({ content: await readFile(file, env.DRIVE_API_KEY) });
             }
             return respond({ files });
         } catch {

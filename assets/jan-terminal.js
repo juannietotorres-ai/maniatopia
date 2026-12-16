@@ -16,6 +16,7 @@
         ['CD [FOLDER]', 'Enters a subdirectory.'],
         ['CD..', 'Goes up to the parent directory.'],
         ['TREE', 'Graphically displays the directory structure of a path.'],
+        ['TYPE [FILE]', 'Displays the contents of a text file.'],
         ['DOWNLOAD [FILE]', 'Downloads the specified file to your computer.']
     ];
     let path = [];
@@ -45,6 +46,17 @@
         const data = await response.json();
         if (!Array.isArray(data.files)) throw new Error('La respuesta de Google Drive no es válida.');
         return data.files.sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }));
+    }
+
+    async function readTextFile(file) {
+        const url = new URL(endpoint, location.href);
+        url.searchParams.set('path', JSON.stringify(path.map((folder) => folder.id)));
+        url.searchParams.set('file', file.id);
+        const response = await fetch(url);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || `No se pudo leer el archivo (HTTP ${response.status}).`);
+        if (typeof data.content !== 'string') throw new Error('La respuesta de Google Drive no es válida.');
+        return data.content;
     }
 
     function findEntry(files, name, isFolder) {
@@ -193,6 +205,16 @@
                 const lines = await tree(path);
                 if (run !== generation) return;
                 show([currentPath(), ...lines].join('\n'));
+            } else if (name === 'TYPE') {
+                if (!argument) {
+                    show('Uso: TYPE [ARCHIVO]');
+                } else {
+                    const file = findEntry(await list(), argument, false);
+                    if (run !== generation) return;
+                    const content = await readTextFile(file);
+                    if (run !== generation) return;
+                    show(content);
+                }
             } else if (name === 'DOWNLOAD' && argument) {
                 if (!endpoint) throw new Error('El servicio de Google Drive todavía no está configurado.');
                 if (!downloadWindow) throw new Error('Permite las ventanas emergentes para descargar archivos.');
